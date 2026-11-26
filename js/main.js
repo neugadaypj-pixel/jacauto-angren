@@ -20,10 +20,23 @@ document.addEventListener('DOMContentLoaded', () => {
 function initPreloader() {
     const p = document.getElementById('preloader');
     if (!p) return;
-    window.addEventListener('load', () => {
-        setTimeout(() => p.classList.add('hidden'), 500);
-        setTimeout(() => { if(p) p.remove(); }, 1000);
-    });
+
+    let done = false;
+    const hide = () => {
+        if (done) return;
+        done = true;
+        p.classList.add('hidden');
+        setTimeout(() => { if (p) p.remove(); }, 1000);
+    };
+
+    // Если страница уже загружена (кэш) — убираем сразу
+    if (document.readyState === 'complete') {
+        setTimeout(hide, 400);
+    } else {
+        window.addEventListener('load', () => setTimeout(hide, 500), { once: true });
+    }
+    // Страховка: внешние CDN могут грузиться долго, экран не должен «застрять»
+    setTimeout(hide, 4000);
 }
 
 /* --- Header scroll --- */
@@ -273,11 +286,13 @@ function initForm() {
         const nameInput = form.querySelector('input[type="text"]');
         const phoneInput = form.querySelector('input[type="tel"]');
         const modelSelect = form.querySelector('select');
+        // На странице модели выпадающего списка нет — модель приходит из скрытого поля
+        const modelHidden = form.querySelector('input[name="model"]');
         const commentInput = form.querySelector('textarea');
 
         const name = nameInput ? nameInput.value.trim() : '';
         const phone = phoneInput ? phoneInput.value.trim() : '';
-        const model = modelSelect ? modelSelect.value : '';
+        const model = modelSelect ? modelSelect.value : (modelHidden ? modelHidden.value : '');
         const comment = commentInput ? commentInput.value.trim() : '';
 
         // Validate

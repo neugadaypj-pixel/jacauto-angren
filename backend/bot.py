@@ -285,6 +285,19 @@ async def create_lead(payload, context):
     return True
 
 
+def client_ip():
+    """Реальный IP клиента.
+
+    На хостинге (Render и др.) запрос проходит через прокси, поэтому
+    request.remote_addr — это IP прокси, общий для всех посетителей.
+    Иначе лимит заявок считается на весь сайт сразу.
+    """
+    forwarded = request.headers.get("X-Forwarded-For", "")
+    if forwarded:
+        return forwarded.split(",")[0].strip() or "unknown"
+    return request.remote_addr or "unknown"
+
+
 def rate_limited(client_ip):
     now = time.time()
     attempts = [stamp for stamp in rate_limits.get(client_ip, []) if now - stamp < RATE_LIMIT_SECONDS]
@@ -320,7 +333,7 @@ def submit_lead():
         return jsonify({"ok": False, "error": "Приём заявок временно недоступен. Позвоните нам: 71 200 77 11"}), 503
 
     with state_lock:
-        if rate_limited(request.remote_addr or "unknown"):
+        if rate_limited(client_ip()):
             return jsonify({"ok": False, "error": "Слишком много заявок. Попробуйте позже."}), 429
 
     if bot_loop is None or bot_application is None:

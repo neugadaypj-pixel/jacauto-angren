@@ -35,7 +35,22 @@ RATE_LIMIT_WINDOW = 20 * 60  # seconds
 # STATE
 # ============================================================
 app = Flask(__name__)
-CORS(app, origins=['https://neugadaypj-pixel.github.io', 'https://jacauto.uz'])
+
+# Домены, с которых разрешены заявки.
+# Можно переопределить переменной окружения ALLOWED_ORIGINS (через запятую).
+DEFAULT_ORIGINS = [
+    'https://jac-motors.uz',
+    'https://www.jac-motors.uz',
+    'https://jacauto.uz',
+    'https://www.jacauto.uz',
+    'https://neugadaypj-pixel.github.io',
+    'http://localhost:8000',
+    'http://127.0.0.1:8000',
+]
+ALLOWED_ORIGINS = [
+    o.strip() for o in os.environ.get('ALLOWED_ORIGINS', '').split(',') if o.strip()
+] or DEFAULT_ORIGINS
+CORS(app, origins=ALLOWED_ORIGINS)
 bot = Bot(token=BOT_TOKEN) if BOT_TOKEN else None
 
 # In-memory store
@@ -175,8 +190,11 @@ def submit_lead():
     if not name or not phone:
         return jsonify({'ok': False, 'error': 'Имя и телефон обязательны'}), 400
 
-    # Rate limit check
-    ip = request.remote_addr or request.headers.get('X-Forwarded-For', '0.0.0.0')
+    # Rate limit check.
+    # На хостинге (Render и др.) request.remote_addr — это IP прокси,
+    # поэтому реальный IP клиента берём из X-Forwarded-For.
+    forwarded = request.headers.get('X-Forwarded-For', '')
+    ip = forwarded.split(',')[0].strip() if forwarded else (request.remote_addr or '0.0.0.0')
     if not check_rate_limit(ip):
         return jsonify({'ok': False, 'error': 'Слишком много заявок. Попробуйте позже (лимит: 2 за 20 минут)'}), 429
 
@@ -347,6 +365,7 @@ def handle_callback(cb):
 # ============================================================
 @app.route('/health')
 def health():
+    # Без ID менеджеров: это публичный эндпоинт.
     return jsonify({
         'ok': True,
         'managers': len(MANAGER_IDS),
@@ -367,4 +386,6 @@ if __name__ == '__main__':
     print("🚀 Starting JAC MOTORS ANGREN backend...")
     print(f"   Managers: {MANAGER_IDS}")
     print("   Register managers by sending /start to the bot on Telegram")
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    # debug только локально: FLASK_DEBUG=1 python app.py
+    debug = os.environ.get('FLASK_DEBUG', '').lower() in ('1', 'true', 'yes')
+    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)), debug=debug)

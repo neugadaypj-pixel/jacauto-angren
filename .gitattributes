@@ -1,0 +1,11 @@
+# Единые переводы строк во всём репозитории (Linux/macOS/Windows)
+* text=auto eol=lf
+
+# Бинарные файлы — не трогать
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary

@@ -53,13 +53,14 @@
     <div class="cp-price" id="carPrice">313 650 000 сум</div>
 </div>
 <div class="cp-content"><div class="cp-card">
-    <img id="carImage" src="" alt="" style="width:100%;border-radius:16px;margin-bottom:32px;display:none">
+    <img id="carImage" alt="" style="width:100%;border-radius:16px;margin-bottom:32px;display:none">
     <div class="cp-placeholder" id="cpPlaceholder"><i class="fas fa-car" id="carIcon"></i></div>
     <h2>Характеристики</h2>
     <p id="carDesc">Загрузка...</p>
     <div class="cp-specs" id="carSpecs"></div>
     <h2 style="margin-top:32px">Оставить заявку</h2>
     <form class="contact-form" id="contactForm" style="margin-top:16px;border:1px solid var(--gray-200);padding:24px;border-radius:16px;background:var(--white)">
+        <input type="hidden" name="model" id="carModelField" value="">
         <div class="form-row"><div class="form-group"><input type="text" placeholder="Ваше имя" required></div><div class="form-group"><input type="tel" placeholder="Номер телефона" required></div></div>
         <div class="form-group"><textarea placeholder="Комментарий (необязательно)" rows="2"></textarea></div>
         <button type="submit" class="btn btn-primary btn-block">Отправить заявку <i class="fas fa-paper-plane"></i></button>
@@ -94,14 +95,19 @@ const cars = {
     sunrayb:{name:"SUNRAY Bus",tag:"Микроавтобус (16 мест)",  price:"416 745 000 сум", icon:"fa-truck", desc:"SUNRAY Bus — 16-местный микроавтобус. Бензиновый турбодвигатель 2.0L, 190 л.с. (140 кВт), 280 Нм, МКПП-6. Кондиционер. Габариты 5990×2098×2675 мм. Гарантия 3 года или 100 000 км.", specs:[["Двигатель","2.0L Turbo бензин"],["Мощность","190 л.с. (140 кВт)"],["Крутящий момент","280 Нм"],["Коробка передач","6-ст. МКПП"],["Габариты (Д×Ш×В)","5990×2098×2675 мм"],["Колёсная база","3570 мм"],["Количество мест","16"],["Снаряж. масса","2 800 кг"],["Полная масса","4 000 кг"],["Шины","185/75R16"],["Кондиционер","●"],["Гарантия","3 года / 100 000 км"]]}
 };
 
-const model = new URLSearchParams(location.search).get('model') || 'js8';
-const c = cars[model] || cars['js8'];
+const requested = new URLSearchParams(location.search).get('model');
+const model = (requested && cars[requested]) ? requested : 'js8';
+const c = cars[model];
 
 document.getElementById('carName').textContent = c.name;
 document.getElementById('carTag').textContent = c.tag;
 document.getElementById('carPrice').textContent = c.price;
 document.getElementById('carDesc').textContent = c.desc;
 document.getElementById('carIcon').className = 'fas ' + (c.icon || 'fa-car');
+
+// Модель подставляется в заявку, чтобы менеджер видел, с какой страницы пришёл клиент
+var carModelField = document.getElementById('carModelField');
+if (carModelField) carModelField.value = c.name;
 
 var imgPath = 'images/cars/' + model + '.webp';
 var imgEl = document.getElementById('carImage');
