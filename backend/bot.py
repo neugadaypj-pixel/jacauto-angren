@@ -27,6 +27,7 @@ from zoneinfo import ZoneInfo
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
+from telegram.error import InvalidToken
 from telegram.ext import (
     Application,
     CallbackQueryHandler,
@@ -46,7 +47,10 @@ def _int_env(name, default):
         return default
 
 
-BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip().strip("'\"")
+if BOT_TOKEN.startswith("TELEGRAM_BOT_TOKEN="):
+    # Частая ошибка: в поле значения вставили строку целиком «KEY=value».
+    BOT_TOKEN = BOT_TOKEN.split("=", 1)[1].strip().strip("'\"")
 MANAGERS_FILE = Path(os.environ.get("MANAGERS_FILE", "managers.json"))
 # Необязательно: опубликованная CSV-таблица с ID менеджеров (первый столбец).
 MANAGERS_SHEET_URL = os.environ.get("MANAGERS_SHEET_URL", "").strip()
@@ -508,6 +512,12 @@ def start_bot():
     def target():
         try:
             asyncio.run(run_bot())
+        except InvalidToken:
+            # Текст исключения содержит сам токен — в логи его не пишем.
+            logger.error(
+                "Telegram rejected TELEGRAM_BOT_TOKEN. Check the value in the hosting settings: "
+                "it must be only the token (digits:letters), without 'TELEGRAM_BOT_TOKEN=' or quotes."
+            )
         except Exception:
             logger.exception("Telegram bot crashed")
 
