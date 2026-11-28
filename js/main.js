@@ -276,9 +276,33 @@ function initSmoothScroll() {
 }
 
 /* --- Contact form --- */
+const API_BASE = 'https://jacauto-angren-bot.onrender.com';
+const FALLBACK_PHONE_MSG = 'Позвоните нам: 71 200 77 11';
+
 function initForm() {
     const form = document.getElementById('contactForm');
     if (!form) return;
+
+    // Бесплатный Render засыпает при простое: будим сервер заранее,
+    // чтобы к моменту отправки заявки он уже отвечал.
+    fetch(API_BASE + '/health', { mode: 'cors', cache: 'no-store' }).catch(() => {});
+
+    const status = document.createElement('p');
+    status.className = 'form-status';
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    status.style.cssText = 'margin-top:12px;font-size:14px;line-height:1.4;display:none';
+    form.appendChild(status);
+
+    const showStatus = (text, isError) => {
+        status.textContent = text;
+        status.style.color = isError ? '#E0311A' : '#8A8A8A';
+        status.style.display = text ? 'block' : 'none';
+    };
+
+    form.querySelectorAll('input, textarea').forEach(el => {
+        el.addEventListener('input', () => { el.style.borderColor = ''; });
+    });
 
     form.addEventListener('submit', async function(e) {
         e.preventDefault();
@@ -297,37 +321,47 @@ function initForm() {
 
         // Validate
         let valid = true;
-        if (!name) { nameInput.style.borderColor = '#E0311A'; valid = false; }
-        if (!phone) { phoneInput.style.borderColor = '#E0311A'; valid = false; }
-        if (!valid) return;
+        if (!name && nameInput) { nameInput.style.borderColor = '#E0311A'; valid = false; }
+        if (!phone && phoneInput) { phoneInput.style.borderColor = '#E0311A'; valid = false; }
+        if (!valid) { showStatus('Укажите имя и номер телефона.', true); return; }
 
         const btn = form.querySelector('button[type="submit"]');
         const origText = btn.innerHTML;
         btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Отправка...';
         btn.disabled = true;
+        showStatus('', false);
 
-        // Send to backend
+        const controller = new AbortController();
+        const abortTimer = setTimeout(() => controller.abort(), 60000);
+        const slowTimer = setTimeout(() => {
+            showStatus('Сервер просыпается, это может занять до минуты. Не закрывайте страницу…', false);
+        }, 5000);
+
         try {
-            const API_URL = 'https://jacauto-angren-bot.onrender.com/api/submit';
-            const res = await fetch(API_URL, {
+            const res = await fetch(API_BASE + '/api/submit', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name, phone, model, comment })
+                body: JSON.stringify({ name, phone, model, comment }),
+                signal: controller.signal
             });
 
-            const data = await res.json();
+            let data = {};
+            try { data = await res.json(); } catch (_) { /* не JSON — обработаем ниже */ }
 
-            if (data.ok) {
+            if (res.ok && data.ok) {
                 form.innerHTML = '<div style="text-align:center;padding:40px 0"><i class="fas fa-check-circle" style="font-size:48px;color:#E0311A;margin-bottom:16px"></i><h3>Заявка отправлена!</h3><p style="color:#8A8A8A;margin-top:8px">Мы свяжемся с вами в ближайшее время</p></div>';
-            } else {
+                return;
+            }
+            showStatus(data.error || ('Ошибка отправки. ' + FALLBACK_PHONE_MSG), true);
+        } catch (err) {
+            showStatus('Сервер временно недоступен. ' + FALLBACK_PHONE_MSG, true);
+        } finally {
+            clearTimeout(abortTimer);
+            clearTimeout(slowTimer);
+            if (document.body.contains(btn)) {
                 btn.innerHTML = origText;
                 btn.disabled = false;
-                alert(data.error || 'Ошибка отправки. Позвоните нам: 71 200 77 11');
             }
-        } catch (err) {
-            btn.innerHTML = origText;
-            btn.disabled = false;
-            alert('Сервер временно недоступен. Позвоните нам: 71 200 77 11');
         }
     });
 }

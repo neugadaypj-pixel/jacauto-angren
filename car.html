@@ -21,7 +21,7 @@
     <meta name="twitter:image" content="https://jac-motors.uz/images/jac-angren-social.jpg">
     <link rel="icon" href="jac-motors-logo.png" sizes="32x32"><link rel="apple-touch-icon" href="jac-motors-logo.png">
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -96,7 +96,7 @@ const cars = {
 };
 
 const requested = new URLSearchParams(location.search).get('model');
-const model = (requested && cars[requested]) ? requested : 'js8';
+const model = (requested && Object.prototype.hasOwnProperty.call(cars, requested)) ? requested : 'js8';
 const c = cars[model];
 
 document.getElementById('carName').textContent = c.name;
