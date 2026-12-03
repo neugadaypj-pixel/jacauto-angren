@@ -811,3 +811,10 @@ html.menu-open{overflow:hidden}
 .ico{width:1em;height:1em;fill:currentColor;display:inline-block;vertical-align:-0.125em;flex-shrink:0;overflow:visible}
 .ico-spin{animation:ico-spin 1s linear infinite}
 @keyframes ico-spin{to{transform:rotate(360deg)}}
+
+/* Переключатель языка */
+.lang-switch{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:40px;padding:0 12px;border-radius:50px;border:1px solid rgba(255,255,255,.25);color:var(--white);font-size:13px;font-weight:700;letter-spacing:.5px;transition:.25s}
+.lang-switch:hover{background:var(--accent);border-color:var(--accent);color:var(--white)}
+.header.scrolled .lang-switch{color:var(--primary);border-color:var(--gray-200)}
+.header.scrolled .lang-switch:hover{color:var(--white)}
+@media(max-width:480px){.header-right{gap:10px}.lang-switch{min-width:40px;height:36px;padding:0 10px;font-size:12px}}

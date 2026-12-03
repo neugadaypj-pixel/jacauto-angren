@@ -1,0 +1,67 @@
+{
+ "j7": {
+  "tag": "Biznes-sedan",
+  "desc": "JAC J7 — 1.5L turbodvigatelli, 150 o.k. quvvatli nafis sedan. Yoqilgʻi sarfi 7.5–10 l/100 km. Multirul, kruiz-nazorat, Auto Hold, orqa kamera, ABS+EBD. Yukxona 520–1510 l. Shinalar 215/50R17.",
+  "specs": [["Dvigatel","1.5L Turbo benzin"],["Quvvat","150 o.k."],["Yoqilgʻi sarfi","7.5–10 l/100 km"],["Yoqilgʻi baki","55 l"],["Oʻrinlar soni","5"],["Jihozlangan massa","1432 kg"],["Gabaritlar","4772×1820×1492 mm"],["Yukxona","520–1510 l"],["Shinalar","215/50R17"],["Jihozlar","Multirul, Auto Hold, kamera, kruiz"]]
+ },
+ "js8": {
+  "tag": "Premium krossover (7 oʻrin)",
+  "desc": "JAC JS8 — 7 oʻrinli premium krossover. 1.5L turbodvigatel, 180 o.k., benzin. Panorama tom, klimat-nazorat, adaptiv kruiz-nazorat, Auto Hold. Parktronik va orqa kamera, ABS+EBD. Gabaritlari 4825×1870×1758 mm, shinalar 265/50R19.",
+  "specs": [["Dvigatel","1.5L Turbo benzin"],["Quvvat","180 o.k."],["Oʻrinlar soni","7"],["Gabaritlar","4825×1870×1758 mm"],["Shinalar","265/50 R19"],["Jihozlar","Panorama, klimat, kruiz, Auto Hold"],["Xavfsizlik","ABS+EBD, parktronik, kamera"]]
+ },
+ "t8": {
+  "tag": "Pikap DOUBLE CABIN 4×4",
+  "desc": "JAC T8 — toʻliq 4×4 yuritmali, ramali DOUBLE CABIN pikap. 2.0L benzinli turbodvigatel, 190 o.k., 290 Nm, 6 pogʻonali mexanik uzatmalar qutisi. Yuk koʻtarish qobiliyati 900 kg, kuzov 1520×1520×470 mm. Kafolat 3 yil yoki 100 000 km.",
+  "specs": [["Dvigatel","2.0L Turbo benzin"],["Quvvat","190 o.k. (140 kVt)"],["Aylantiruvchi moment","290 Nm"],["Uzatmalar qutisi","6 pogʻonali mexanik"],["Yuritma","4×4 toʻliq"],["Gabaritlar","5325×1880×1830 mm"],["Gʻildirak bazasi","3090 mm"],["Klirens","220 mm"],["Yuk koʻtarish","900 kg"],["Kuzov","1520×1520×470 mm"],["Yoqilgʻi baki","76 l"],["Shinalar","265/60R18"],["Kafolat","3 yil / 100 000 km"]]
+ },
+ "t9": {
+  "tag": "Premium pikap LUXURY",
+  "desc": "JAC T9 LUXURY — 2.0L turbodvigatelli, 224 o.k. quvvatli, 8 pogʻonali avtomat uzatmalar qutisiga ega premium pikap. Charm salon, klimat-nazorat, 360° kameralar, panorama lyuk, Apple CarPlay/Android Auto bilan 10.4\" multimedia. Zavod kafolati 3 yil yoki 100 000 km.",
+  "specs": [["Dvigatel","2.0L Turbo benzin"],["Quvvat","224 o.k."],["Uzatmalar qutisi","8 pogʻonali avtomat"],["Gʻildirak bazasi","3110 mm"],["Jihozlangan massa","2055 kg"],["Kameralar","360° + parktroniklar"],["Xavfsizlik","ABS, ESC, TCS, 6 ta yostiq"],["Kafolat","3 yil / 100 000 km"]]
+ },
+ "rf8": {
+  "tag": "Premium miniven (7 oʻrin)",
+  "desc": "JAC RF8 — biznes-klass miniveni. 2.0L TGDI benzinli turbodvigatel, 252 o.k. (186 kVt), Yevro-6. 7 oʻrin, keng salon, premium pardoz. Shinalar 225/55 R18.",
+  "specs": [["Dvigatel","2.0L Turbo TGDI benzin"],["Quvvat","252 o.k. (186 kVt)"],["Ekologik sinf","Yevro-6"],["Oʻrinlar soni","7"],["Shinalar","225/55 R18"]]
+ },
+ "m3l": {
+  "tag": "Mikroavtobus (9 oʻrin)",
+  "desc": "JAC M3 PLUS — 9 oʻrinli yoʻlovchi mikroavtobusi. 1.8VVT benzinli dvigatel, 133 o.k. (98 kVt), 5 pogʻonali mexanik uzatmalar qutisi. Oʻrindiqlar joylashuvi 2+2+2+3. Konditsioner. Kafolat 3 yil yoki 100 000 km.",
+  "specs": [["Dvigatel","1.8VVT benzin"],["Quvvat","133 o.k. (98 kVt)"],["Ekologik sinf","Yevro-5"],["Uzatmalar qutisi","5 pogʻonali mexanik"],["Oʻrinlar soni","9 (2+2+2+3)"],["Jihozlangan massa","1 700 kg"],["Gabaritlar","5115×1765×1900 mm"],["Yoqilgʻi baki","55 l"],["Kafolat","3 yil / 100 000 km"]]
+ },
+ "m4": {
+  "tag": "Miniven (9 oʻrin)",
+  "desc": "JAC M4 REFINE — 9 oʻrinli qulay miniven. 2.0L dvigatel, 136 o.k., 5 pogʻonali mexanik uzatmalar qutisi, orqa yuritma. Yoqilgʻi sarfi 9 l/100 km. Klirens 170 mm. Kafolat 3 yil yoki 100 000 km.",
+  "specs": [["Dvigatel","2.0L benzin"],["Quvvat","136 o.k."],["Uzatmalar qutisi","5 pogʻonali mexanik"],["Yuritma","Orqa"],["Oʻrinlar soni","9"],["Yoqilgʻi sarfi","9 l/100 km"],["Klirens","170 mm"],["Yukxona hajmi","600 l"],["Kafolat","3 yil / 100 000 km"]]
+ },
+ "m3": {
+  "tag": "Furgon (2 oʻrin)",
+  "desc": "JAC M3 Van — tijorat furgoni. 1.8VVT benzinli dvigatel, 133 o.k. (98 kVt), 5 pogʻonali mexanik uzatmalar qutisi. 2 oʻrin. Gabaritlari 5115×1765×1900 mm. Kafolat 3 yil yoki 100 000 km.",
+  "specs": [["Dvigatel","1.8VVT benzin"],["Quvvat","133 o.k. (98 kVt)"],["Ekologik sinf","Yevro-5"],["Uzatmalar qutisi","5 pogʻonali mexanik"],["Oʻrinlar soni","2"],["Jihozlangan massa","1 378 kg"],["Gabaritlar","5115×1765×1900 mm"],["Yoqilgʻi baki","55 l"],["Kafolat","3 yil / 100 000 km"]]
+ },
+ "x200b": {
+  "tag": "Tijorat transporti",
+  "desc": "JAC X200 Bortli — yuk tashish uchun ishonchli tijorat avtomobili. 2.0L benzinli dvigatel, 147 o.k., Yevro-5, yuk koʻtarish qobiliyati 1 845 kg, kuzov 3100×1650×355 mm. Kafolat 3 yil yoki 100 000 km.",
+  "specs": [["Dvigatel","2.0L benzin"],["Quvvat","147 o.k."],["Ekologik sinf","Yevro-5"],["Jihozlangan massa","1 645 kg"],["Yuk koʻtarish","1 845 kg"],["Yoqilgʻi baki","65 l"],["Kuzov (U×E×B)","3100×1650×355 mm"]]
+ },
+ "x200t": {
+  "tag": "Tijorat transporti",
+  "desc": "JAC X200 Tentli — tent bilan yopilgan kuzovli universal tijorat avtomobili. 2.0L benzinli dvigatel, 147 o.k., Yevro-5, yuk koʻtarish qobiliyati 1 775 kg. Kafolat 3 yil yoki 100 000 km.",
+  "specs": [["Dvigatel","2.0L benzin"],["Quvvat","147 o.k."],["Ekologik sinf","Yevro-5"],["Jihozlangan massa","1 725 kg"],["Yuk koʻtarish","1 775 kg"],["Yoqilgʻi baki","65 l"],["Oʻrinlar soni","3"]]
+ },
+ "x200p": {
+  "tag": "Tijorat transporti",
+  "desc": "JAC X200 Promtovar — sanoat mollarini tashish uchun sigʻimli furgon. 2.0L benzinli dvigatel, 147 o.k., Yevro-5, kuzov 3220×1760×1760 mm, yuk koʻtarish qobiliyati 1 720 kg. Konditsioner, gidrokuchaytirgich. Kafolat 3 yil yoki 100 000 km.",
+  "specs": [["Dvigatel","2.0L benzin"],["Quvvat","147 o.k."],["Ekologik sinf","Yevro-5"],["Jihozlangan massa","1 780 kg"],["Yuk koʻtarish","1 720 kg"],["Kuzov (U×E×B)","3220×1760×1760 mm"],["Jihozlar","Konditsioner, gidrokuchaytirgich"]]
+ },
+ "sunrayv": {
+  "tag": "Furgon (3 oʻrin)",
+  "desc": "SUNRAY Van — tijorat furgoni. 2.0L benzinli turbodvigatel, 190 o.k. (140 kVt), 6 pogʻonali mexanik uzatmalar qutisi. 3 oʻrin. Gabaritlari 5990×2098×2675 mm. Kafolat 3 yil yoki 100 000 km.",
+  "specs": [["Dvigatel","2.0L Turbo benzin"],["Quvvat","190 o.k. (140 kVt)"],["Ekologik sinf","Yevro-5"],["Uzatmalar qutisi","6 pogʻonali mexanik"],["Oʻrinlar soni","3"],["Jihozlangan massa","1 700 kg"],["Gabaritlar","5990×2098×2675 mm"],["Yoqilgʻi baki","80 l"],["Kafolat","3 yil / 100 000 km"]]
+ },
+ "sunrayb": {
+  "tag": "Mikroavtobus (16 oʻrin)",
+  "desc": "SUNRAY Bus — 16 oʻrinli mikroavtobus. 2.0L benzinli turbodvigatel, 190 o.k. (140 kVt), 280 Nm, 6 pogʻonali mexanik uzatmalar qutisi. Konditsioner. Gabaritlari 5990×2098×2675 mm. Kafolat 3 yil yoki 100 000 km.",
+  "specs": [["Dvigatel","2.0L Turbo benzin"],["Quvvat","190 o.k. (140 kVt)"],["Aylantiruvchi moment","280 Nm"],["Uzatmalar qutisi","6 pogʻonali mexanik"],["Gabaritlar (U×E×B)","5990×2098×2675 mm"],["Gʻildirak bazasi","3570 mm"],["Oʻrinlar soni","16"],["Jihozlangan massa","2 800 kg"],["Toʻliq massa","4 000 kg"],["Shinalar","185/75R16"],["Konditsioner","●"],["Kafolat","3 yil / 100 000 km"]]
+ }
+}

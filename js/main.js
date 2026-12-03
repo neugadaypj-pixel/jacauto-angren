@@ -129,7 +129,7 @@ function initModelCarousel() {
         cards.forEach(function(_, i) {
             var dot = document.createElement('button');
             dot.className = 'carousel-dot';
-            dot.setAttribute('aria-label', 'Модель ' + (i + 1));
+            dot.setAttribute('aria-label', TEXTS.slide + (i + 1));
             dot.addEventListener('click', (function(idx) { return function(e) { e.preventDefault(); scrollToCard(idx); }; })(i));
             dotsContainer.appendChild(dot);
         });
@@ -278,7 +278,38 @@ function initClickTracking() {
 
 /* --- Contact form --- */
 const API_BASE = 'https://jacauto-angren-bot.onrender.com';
-const FALLBACK_PHONE_MSG = 'Позвоните нам: 71 200 77 11';
+const LANG = document.documentElement.lang === 'uz' ? 'uz' : 'ru';
+const TEXTS = {
+    ru: {
+        call: 'Позвоните нам: 71 200 77 11',
+        fill: 'Укажите имя и номер телефона.',
+        consent: 'Подтвердите согласие на обработку персональных данных.',
+        sending: 'Отправка...',
+        waking: 'Сервер просыпается, это может занять до минуты. Не закрывайте страницу…',
+        sendError: 'Ошибка отправки. ',
+        down: 'Сервер временно недоступен. ',
+        okTitle: 'Заявка отправлена!',
+        okText: 'Мы свяжемся с вами в ближайшее время',
+        noModel: 'не выбрана',
+        top: 'Наверх',
+        slide: 'Модель '
+    },
+    uz: {
+        call: 'Bizga qoʻngʻiroq qiling: 71 200 77 11',
+        fill: 'Ismingiz va telefon raqamingizni kiriting.',
+        consent: 'Shaxsiy maʼlumotlarni qayta ishlashga roziligingizni tasdiqlang.',
+        sending: 'Yuborilmoqda...',
+        waking: 'Server ishga tushmoqda, bu bir daqiqagacha vaqt olishi mumkin. Sahifani yopmang…',
+        sendError: 'Yuborishda xatolik. ',
+        down: 'Server vaqtincha ishlamayapti. ',
+        okTitle: 'Ariza yuborildi!',
+        okText: 'Tez orada siz bilan bogʻlanamiz',
+        noModel: 'tanlanmagan',
+        top: 'Yuqoriga',
+        slide: 'Model '
+    }
+}[LANG];
+const FALLBACK_PHONE_MSG = TEXTS.call;
 
 function initForm() {
     const form = document.getElementById('contactForm');
@@ -326,24 +357,24 @@ function initForm() {
         let valid = true;
         if (!name && nameInput) { nameInput.style.borderColor = '#E0311A'; valid = false; }
         if (!phone && phoneInput) { phoneInput.style.borderColor = '#E0311A'; valid = false; }
-        if (!valid) { showStatus('Укажите имя и номер телефона.', true); return; }
+        if (!valid) { showStatus(TEXTS.fill, true); return; }
         const consent = form.querySelector('input[name="consent"]');
         if (consent && !consent.checked) {
             consent.closest('.form-consent').classList.add('invalid');
-            showStatus('Подтвердите согласие на обработку персональных данных.', true);
+            showStatus(TEXTS.consent, true);
             return;
         }
 
         const btn = form.querySelector('button[type="submit"]');
         const origText = btn.innerHTML;
-        btn.innerHTML = '<svg class="ico ico-spin" aria-hidden="true"><use href="/images/icons.svg#spinner"/></svg> Отправка...';
+        btn.innerHTML = '<svg class="ico ico-spin" aria-hidden="true"><use href="/images/icons.svg#spinner"/></svg> ' + TEXTS.sending;
         btn.disabled = true;
         showStatus('', false);
 
         const controller = new AbortController();
         const abortTimer = setTimeout(() => controller.abort(), 60000);
         const slowTimer = setTimeout(() => {
-            showStatus('Сервер просыпается, это может занять до минуты. Не закрывайте страницу…', false);
+            showStatus(TEXTS.waking, false);
         }, 5000);
 
         try {
@@ -358,15 +389,15 @@ function initForm() {
             try { data = await res.json(); } catch (_) { /* не JSON — обработаем ниже */ }
 
             if (res.ok && data.ok) {
-                track('lead_submit', { model: model || 'не выбрана' });
-                form.innerHTML = '<div style="text-align:center;padding:40px 0"><svg class="ico" aria-hidden="true" style="font-size:48px;color:#E0311A;margin-bottom:16px"><use href="/images/icons.svg#check-circle"/></svg><h3>Заявка отправлена!</h3><p style="color:#8A8A8A;margin-top:8px">Мы свяжемся с вами в ближайшее время</p></div>';
+                track('lead_submit', { model: model || TEXTS.noModel, lang: LANG });
+                form.innerHTML = '<div style="text-align:center;padding:40px 0"><svg class="ico" aria-hidden="true" style="font-size:48px;color:#E0311A;margin-bottom:16px"><use href="/images/icons.svg#check-circle"/></svg><h3>' + TEXTS.okTitle + '</h3><p style="color:#8A8A8A;margin-top:8px">' + TEXTS.okText + '</p></div>';
                 return;
             }
             track('lead_error', { reason: 'http_' + res.status });
-            showStatus(data.error || ('Ошибка отправки. ' + FALLBACK_PHONE_MSG), true);
+            showStatus((LANG === 'ru' && data.error) || (TEXTS.sendError + FALLBACK_PHONE_MSG), true);
         } catch (err) {
             track('lead_error', { reason: err && err.name === 'AbortError' ? 'timeout' : 'network' });
-            showStatus('Сервер временно недоступен. ' + FALLBACK_PHONE_MSG, true);
+            showStatus(TEXTS.down + FALLBACK_PHONE_MSG, true);
         } finally {
             clearTimeout(abortTimer);
             clearTimeout(slowTimer);
@@ -393,7 +424,7 @@ function initNavHighlight() {
 function initScrollToTop() {
     var btn = document.createElement('button');
     btn.className = 'scroll-top';
-    btn.setAttribute('aria-label', 'Наверх');
+    btn.setAttribute('aria-label', TEXTS.top);
     btn.innerHTML = '<svg class="ico" aria-hidden="true"><use href="/images/icons.svg#chevron-up"/></svg>';
     document.body.appendChild(btn);
     
