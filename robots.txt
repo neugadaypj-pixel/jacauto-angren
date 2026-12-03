@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /car.html
+Disallow: /backend/
+Disallow: /tools/
+
+Sitemap: https://jac-motors.uz/sitemap.xml

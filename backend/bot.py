@@ -75,6 +75,10 @@ app = Flask(__name__)
 CORS(app, origins=[
     "https://jac-motors.uz",
     "https://www.jac-motors.uz",
+    # http оставлен на время, пока на GitHub Pages не включён Enforce HTTPS
+    # (сайт сам уводит на https через js/https.js, но заявки не должны теряться).
+    "http://jac-motors.uz",
+    "http://www.jac-motors.uz",
     "https://neugadaypj-pixel.github.io",
 ])
 

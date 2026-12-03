@@ -3,7 +3,6 @@
    ============================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
-    initPreloader();
     initHeader();
     initRevealAnimations();
     initModelTabs();
@@ -14,30 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initForm();
     initNavHighlight();
     initScrollToTop();
+    initClickTracking();
 });
-
-/* --- Preloader --- */
-function initPreloader() {
-    const p = document.getElementById('preloader');
-    if (!p) return;
-
-    let done = false;
-    const hide = () => {
-        if (done) return;
-        done = true;
-        p.classList.add('hidden');
-        setTimeout(() => { if (p) p.remove(); }, 1000);
-    };
-
-    // Если страница уже загружена (кэш) — убираем сразу
-    if (document.readyState === 'complete') {
-        setTimeout(hide, 400);
-    } else {
-        window.addEventListener('load', () => setTimeout(hide, 500), { once: true });
-    }
-    // Страховка: внешние CDN могут грузиться долго, экран не должен «застрять»
-    setTimeout(hide, 4000);
-}
 
 /* --- Header scroll --- */
 function initHeader() {
@@ -275,6 +252,30 @@ function initSmoothScroll() {
     });
 }
 
+/* --- Аналитика ---
+   Отправляет событие в GA4 (gtag) и/или Яндекс Метрику (ym), если они подключены.
+   ID счётчика Метрики задаётся в <meta name="ym-id" content="..."> */
+function track(name, params) {
+    try {
+        if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+        var ymMeta = document.querySelector('meta[name="ym-id"]');
+        if (typeof window.ym === 'function' && ymMeta) window.ym(Number(ymMeta.content), 'reachGoal', name, params || {});
+    } catch (_) { /* аналитика не должна ломать сайт */ }
+}
+
+function initClickTracking() {
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest('a[href]');
+        if (!a) return;
+        var href = a.getAttribute('href');
+        if (href.indexOf('tel:') === 0) track('click_phone');
+        else if (href.indexOf('t.me') >= 0) track('click_telegram');
+        else if (href.indexOf('wa.me') >= 0) track('click_whatsapp');
+        else if (href.indexOf('instagram.com') >= 0) track('click_instagram');
+        else if (href.indexOf('maps') >= 0) track('click_route');
+    });
+}
+
 /* --- Contact form --- */
 const API_BASE = 'https://jacauto-angren-bot.onrender.com';
 const FALLBACK_PHONE_MSG = 'Позвоните нам: 71 200 77 11';
@@ -303,6 +304,8 @@ function initForm() {
     form.querySelectorAll('input, textarea').forEach(el => {
         el.addEventListener('input', () => { el.style.borderColor = ''; });
     });
+    const consentBox = form.querySelector('input[name="consent"]');
+    if (consentBox) consentBox.addEventListener('change', () => consentBox.closest('.form-consent').classList.remove('invalid'));
 
     form.addEventListener('submit', async function(e) {
         e.preventDefault();
@@ -324,10 +327,16 @@ function initForm() {
         if (!name && nameInput) { nameInput.style.borderColor = '#E0311A'; valid = false; }
         if (!phone && phoneInput) { phoneInput.style.borderColor = '#E0311A'; valid = false; }
         if (!valid) { showStatus('Укажите имя и номер телефона.', true); return; }
+        const consent = form.querySelector('input[name="consent"]');
+        if (consent && !consent.checked) {
+            consent.closest('.form-consent').classList.add('invalid');
+            showStatus('Подтвердите согласие на обработку персональных данных.', true);
+            return;
+        }
 
         const btn = form.querySelector('button[type="submit"]');
         const origText = btn.innerHTML;
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Отправка...';
+        btn.innerHTML = '<svg class="ico ico-spin" aria-hidden="true"><use href="/images/icons.svg#spinner"/></svg> Отправка...';
         btn.disabled = true;
         showStatus('', false);
 
@@ -349,11 +358,14 @@ function initForm() {
             try { data = await res.json(); } catch (_) { /* не JSON — обработаем ниже */ }
 
             if (res.ok && data.ok) {
-                form.innerHTML = '<div style="text-align:center;padding:40px 0"><i class="fas fa-check-circle" style="font-size:48px;color:#E0311A;margin-bottom:16px"></i><h3>Заявка отправлена!</h3><p style="color:#8A8A8A;margin-top:8px">Мы свяжемся с вами в ближайшее время</p></div>';
+                track('lead_submit', { model: model || 'не выбрана' });
+                form.innerHTML = '<div style="text-align:center;padding:40px 0"><svg class="ico" aria-hidden="true" style="font-size:48px;color:#E0311A;margin-bottom:16px"><use href="/images/icons.svg#check-circle"/></svg><h3>Заявка отправлена!</h3><p style="color:#8A8A8A;margin-top:8px">Мы свяжемся с вами в ближайшее время</p></div>';
                 return;
             }
+            track('lead_error', { reason: 'http_' + res.status });
             showStatus(data.error || ('Ошибка отправки. ' + FALLBACK_PHONE_MSG), true);
         } catch (err) {
+            track('lead_error', { reason: err && err.name === 'AbortError' ? 'timeout' : 'network' });
             showStatus('Сервер временно недоступен. ' + FALLBACK_PHONE_MSG, true);
         } finally {
             clearTimeout(abortTimer);
@@ -382,7 +394,7 @@ function initScrollToTop() {
     var btn = document.createElement('button');
     btn.className = 'scroll-top';
     btn.setAttribute('aria-label', 'Наверх');
-    btn.innerHTML = '<i class="fas fa-chevron-up"></i>';
+    btn.innerHTML = '<svg class="ico" aria-hidden="true"><use href="/images/icons.svg#chevron-up"/></svg>';
     document.body.appendChild(btn);
     
     window.addEventListener('scroll', function() {
