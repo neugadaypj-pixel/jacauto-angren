@@ -93,16 +93,17 @@
         const m = models[next], oldImg = media.querySelector('img');
         const img = new Image(); img.src = m.img; img.alt = m.alt; img.width = 1440; img.height = 800; img.decoding = 'async';
         const go = () => {
-          oldImg.classList.remove('lv-in'); oldImg.classList.add('lv-out');
+          // плавная перекрёстная смена: обе машины видны одновременно
+          oldImg.classList.remove('lv-in', 'lv-first'); oldImg.classList.add('lv-out');
+          img.classList.add('lv-in'); media.appendChild(img);
+          card.href = m.url;
           label.classList.add('is-out');
           setTimeout(() => {
-            img.classList.add('lv-in'); media.appendChild(img); oldImg.remove();
-            card.href = m.url;
             label.classList.remove('is-out'); label.classList.add('is-pre');
             setLabel(m);
             label.offsetWidth; label.classList.remove('is-pre');
-            idx = next; busy = false;
-          }, reduce ? 0 : 520);
+          }, reduce ? 0 : 380);
+          setTimeout(() => { oldImg.remove(); idx = next; busy = false; }, reduce ? 0 : 1150);
         };
         img.decode ? img.decode().then(go, go) : go();
       };
@@ -132,6 +133,58 @@
       });
       card.addEventListener('mouseleave', () => { card.style.transform = ''; });
     }
+  }
+
+
+  /* ---------- «Сейчас открыто» по времени Ташкента ---------- */
+  const btns = document.querySelector('.hero-btns');
+  if (btns) {
+    const uz = document.documentElement.lang === 'uz';
+    const now = new Date(Date.now() + (new Date().getTimezoneOffset() + 300) * 60000); // UTC+5
+    const d = now.getDay(), mins = now.getHours() * 60 + now.getMinutes();
+    const wk = d >= 1 && d <= 5;
+    const open = wk ? [510, 1200] : [540, 1020];
+    const isOpen = mins >= open[0] && mins < open[1];
+    const hhmm = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+    let text;
+    if (isOpen) text = uz ? `Hozir ochiq, ${hhmm(open[1])} gacha` : `Сейчас открыто, до ${hhmm(open[1])}`;
+    else {
+      const today = mins < open[0];
+      const nd = today ? d : (d + 1) % 7;
+      const t = hhmm(nd >= 1 && nd <= 5 ? 510 : 540);
+      text = uz ? (today ? `Bugun ${t} da ochamiz` : `Ertaga ${t} da ochamiz`) : (today ? `Откроемся сегодня в ${t}` : `Откроемся завтра в ${t}`);
+    }
+    const st = document.createElement('p');
+    st.className = 'lv-status' + (isOpen ? ' is-open' : '');
+    st.innerHTML = '<i aria-hidden="true"></i><span></span>';
+    st.lastChild.textContent = text;
+    btns.after(st);
+  }
+
+  /* ---------- Свет за карточкой следует за мышкой ---------- */
+  if (hero && !reduce && window.matchMedia('(pointer: fine)').matches) {
+    hero.addEventListener('mousemove', e => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      hero.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    });
+  }
+
+  /* ---------- Бегущая строка ускоряется при прокрутке ---------- */
+  const marq = document.querySelector('.lv-marquee > div');
+  if (marq && !reduce) {
+    let x = 0, speed = 0, lastY = scrollY, w = 0;
+    const measure = () => { w = marq.scrollWidth / 2; };
+    measure(); addEventListener('resize', measure);
+    addEventListener('scroll', () => { speed += Math.abs(scrollY - lastY) * 0.06; lastY = scrollY; }, { passive: true });
+    const tick = () => {
+      speed *= 0.92;
+      x -= 0.45 + Math.min(speed, 14);
+      if (w && -x >= w) x += w;
+      marq.style.transform = `translate3d(${x}px,0,0)`;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
   }
 
   /* ---------- Появление при прокрутке ---------- */

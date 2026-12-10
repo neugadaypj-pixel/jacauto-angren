@@ -157,3 +157,32 @@ h1,h2,h3,h4,.section-title,.hero-line,.cp-hero h1{font-family:var(--fd);letter-s
 .lv-motion .model-card.lv-item .model-img img{opacity:1;transform:none;transition:transform .7s cubic-bezier(.22,1,.36,1)}
 .lv-motion .hero-car{animation-delay:.15s}
 .lv-motion .hero-car img:first-child{animation-delay:.25s}
+
+/* ---------- Плавная смена машин (перекрёстная) ---------- */
+.lv-motion .hero-car img:first-child{animation:none}
+.lv-motion .hero-car img[fetchpriority="high"]{animation:lvDrive 1.6s cubic-bezier(.22,1,.36,1) .25s both}
+.hero-car img.lv-out{animation:lvSwapOut 1.1s cubic-bezier(.45,0,.2,1) forwards!important}
+.hero-car img.lv-in{animation:lvSwapIn 1.1s cubic-bezier(.45,0,.2,1) both!important}
+@keyframes lvSwapOut{to{opacity:0;transform:translateX(-7%) scale(.97)}}
+@keyframes lvSwapIn{from{opacity:0;transform:translateX(7%) scale(.97)}}
+.hero-car-label>span,.hero-car-label>em{transition:transform .45s cubic-bezier(.45,0,.2,1),opacity .35s}
+
+/* ---------- Статус салона ---------- */
+.lv-status{display:flex;align-items:center;gap:10px;margin-top:22px;color:rgba(255,255,255,.6);font-size:14px}
+.lv-status i{position:relative;width:8px;height:8px;border-radius:50%;background:#8A8A8A}
+.lv-status.is-open i{background:#3DD68C}
+.lv-status.is-open i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#3DD68C;animation:lvPulse 2s ease-out infinite}
+@keyframes lvPulse{to{transform:scale(3);opacity:0}}
+.lv-motion .lv-status{opacity:0;animation:lvUp .9s cubic-bezier(.22,1,.36,1) 1.3s forwards}
+@media(max-width:900px){.lv-status{justify-content:center}}
+
+/* ---------- Свет за мышкой ---------- */
+.hero::after{background:radial-gradient(34% 40% at var(--mx,74%) var(--my,48%),rgba(224,49,26,.18),transparent 70%);transition:background .2s}
+
+/* ---------- Бегущая строка моделей ---------- */
+.lv-marquee{background:var(--dark);overflow:hidden;padding:26px 0 30px;border-top:1px solid rgba(255,255,255,.08)}
+.lv-marquee>div{display:flex;width:max-content;will-change:transform}
+.lv-marquee span{font-family:var(--fd);font-weight:700;font-size:clamp(30px,4.4vw,60px);letter-spacing:-.02em;line-height:1.1;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35);padding:0 .45em;white-space:nowrap}
+.lv-marquee span:nth-child(3n+1){color:#fff;-webkit-text-stroke:0}
+@media(prefers-reduced-motion:reduce){.lv-status i::after{animation:none}}
