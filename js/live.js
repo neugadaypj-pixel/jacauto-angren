@@ -27,18 +27,24 @@
     walk(el);
   }
 
-  /* ---------- Кнопки: при наведении цвет растекается кругом от точки, где зашла мышка ---------- */
-  document.querySelectorAll('.btn, .header-phone').forEach(btn => {
+  /* ---------- Кнопки: цвет растекается кругом от точки, где зашла мышка или палец ---------- */
+  document.querySelectorAll('.btn, .header-phone, .tab-btn, .social-btn').forEach(btn => {
     const fill = document.createElement('span'); fill.className = 'btn-fill'; fill.setAttribute('aria-hidden', 'true');
     btn.prepend(fill);
     const at = e => {
       const r = btn.getBoundingClientRect();
       btn.style.setProperty('--fx', (e.clientX - r.left) + 'px');
       btn.style.setProperty('--fy', (e.clientY - r.top) + 'px');
-      btn.style.setProperty('--fd', Math.hypot(r.width, r.height) * 2.2 + 'px');
+      btn.style.setProperty('--fsize', Math.hypot(r.width, r.height) * 2.2 + 'px');
     };
     btn.addEventListener('mouseenter', at);
     btn.addEventListener('mouseleave', at);
+    // на телефоне наведения нет — заливка от места касания
+    btn.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse') return;
+      at(e); btn.classList.add('is-pressed');
+      setTimeout(() => btn.classList.remove('is-pressed'), 650);
+    });
   });
 
   /* ---------- Первый экран ---------- */
@@ -208,7 +214,11 @@
       items.forEach((el, k) => { el.classList.add('lv-item'); el.style.setProperty('--k', k % 6); });
     });
     const io = new IntersectionObserver(entries => entries.forEach(en => {
-      if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      if (en.isIntersecting) {
+        const el = en.target; el.classList.add('is-in'); io.unobserve(el);
+        // после появления убираем задержки, чтобы наведение срабатывало сразу
+        if (el.classList.contains('lv-item')) setTimeout(() => el.classList.remove('lv-item', 'is-in'), 1700);
+      }
     }), { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
     document.querySelectorAll('.lv-scroll, .lv-item').forEach(el => io.observe(el));
   }

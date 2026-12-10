@@ -192,7 +192,7 @@ h1,h2,h3,h4,.section-title,.hero-line,.cp-hero h1{font-family:var(--fd);letter-s
 .btn,.header-phone{position:relative;overflow:hidden;isolation:isolate}
 .btn-fill{position:absolute;left:var(--fx,50%);top:var(--fy,50%);width:0;height:0;border-radius:50%;transform:translate(-50%,-50%);
   background:var(--fill,#1D2024);z-index:-1;pointer-events:none;transition:width .55s cubic-bezier(.22,1,.36,1),height .55s cubic-bezier(.22,1,.36,1)}
-.btn:hover .btn-fill,.header-phone:hover .btn-fill{width:var(--fd,400px);height:var(--fd,400px)}
+.btn:hover .btn-fill,.header-phone:hover .btn-fill{width:var(--fsize,400px);height:var(--fsize,400px)}
 .btn .ico{transition:transform .4s cubic-bezier(.22,1,.36,1)}
 .btn:hover .ico{transform:none}
 .btn-primary{--fill:#16181B}
@@ -239,3 +239,36 @@ h1,h2,h3,h4,.section-title,.hero-line,.cp-hero h1{font-family:var(--fd);letter-s
   transition:opacity .35s,transform .5s cubic-bezier(.22,1,.36,1),filter .35s;transition-delay:calc(var(--i) * 9ms)}
 .lv-motion .lv-read.is-in .c{opacity:1;transform:none;filter:none}
 .lv-motion .hero-text.lv-read .c{transition-delay:calc(var(--i) * 9ms + 900ms)}
+
+/* ===== 10 дек 2026, поздно: шрифт круглее и меньше, медленнее заливка, кнопки на касание, карточки увеличиваются ===== */
+:root{--font:'Nunito',-apple-system,BlinkMacSystemFont,sans-serif;--fd:'Rubik','Nunito',sans-serif}
+body{font-size:15px;letter-spacing:.012em}
+h1,h2,h3,h4,.section-title,.hero-line,.cp-hero h1{font-family:var(--fd);letter-spacing:.005em}
+.hero-line{font-size:clamp(26px,3.3vw,44px);font-weight:600;line-height:1.12}
+.section-title{font-size:clamp(24px,2.9vw,36px);font-weight:600}
+.model-info h3{font-size:17px;font-weight:600}
+.hero-car-label b,.lv-cats a b,.footer-col h4{font-weight:600}
+.btn,.tab-btn,.header-phone{letter-spacing:.02em}
+
+.btn-fill{transition:width .8s cubic-bezier(.22,1,.36,1),height .8s cubic-bezier(.22,1,.36,1)}
+.is-pressed .btn-fill{width:var(--fsize,400px);height:var(--fsize,400px)}
+.btn.is-pressed,.header-phone.is-pressed{transform:scale(.96)}
+
+/* Фильтры и соцсети — с той же заливкой */
+.tab-btn,.social-btn{position:relative;overflow:hidden;isolation:isolate;--fill:#16181B}
+.tab-btn:hover,.tab-btn.is-pressed{background:#fff;color:#fff;border-color:transparent}
+.tab-btn.active{background:var(--primary);color:#fff}
+.social-btn{--fill:var(--accent)}
+.social-btn:hover,.social-btn.is-pressed{background:transparent;color:#fff;border-color:var(--accent)}
+.btn-primary.is-pressed{color:#fff}
+.btn-glass.is-pressed{color:#0A0A0A}
+.btn-outline.is-pressed,.btn-white.is-pressed{color:#fff}
+.btn-outline-white.is-pressed{color:#0A0A0A}
+
+/* Карточка модели при наведении чуть увеличивается */
+.model-card{transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s cubic-bezier(.22,1,.36,1)}
+.model-card:hover{transform:scale(1.035);box-shadow:0 26px 44px -22px rgba(23,23,27,.32);z-index:2}
+.model-card:hover .model-img img{transform:translateX(3%)}
+@media(min-width:901px){.models-grid{padding:10px 6px;margin:-10px -6px}}
+.tab-btn:hover .btn-fill,.social-btn:hover .btn-fill{width:var(--fsize,400px);height:var(--fsize,400px)}
+.tab-btn .btn-fill,.social-btn .btn-fill{background:var(--fill)}
