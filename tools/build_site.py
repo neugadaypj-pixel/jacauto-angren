@@ -117,7 +117,7 @@ def head(lang, path, title, desc, og_type, og_image, extra=""):
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("lv-motion")</script>
     <link rel="stylesheet" href="/css/style.css?v=20261210b">
-    <link rel="stylesheet" href="/css/live.css?v=10">
+    <link rel="stylesheet" href="/css/live.css?v=13">
 {extra}</head>
 <body>
 """
@@ -170,7 +170,7 @@ def consent_block(lang):
 
 
 def scripts():
-    return '<script src="/js/main.js"></script><script src="/js/live.js?v=7"></script>\n</body>\n</html>\n'
+    return '<script src="/js/main.js"></script><script src="/js/live.js?v=8"></script>\n</body>\n</html>\n'
 
 
 # --------------------------------------------------------------------------

@@ -197,6 +197,36 @@
     requestAnimationFrame(tick);
   }
 
+
+  /* ---------- Услуги: переключение панелей ---------- */
+  document.querySelectorAll('.svc').forEach(box => {
+    const tabs = [...box.querySelectorAll('.svc-tab')], panels = [...box.querySelectorAll('.svc-panel')];
+    const pick = i => {
+      tabs.forEach((t, k) => { t.classList.toggle('is-active', k === i); t.setAttribute('aria-selected', k === i); });
+      panels.forEach((p, k) => p.classList.toggle('is-active', k === i));
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => pick(i));
+      if (window.matchMedia('(pointer: fine)').matches) t.addEventListener('mouseenter', () => pick(i));
+    });
+  });
+
+  /* ---------- Кнопки с готовым текстом заявки ---------- */
+  document.querySelectorAll('[data-comment]').forEach(a => a.addEventListener('click', () => {
+    const form = document.getElementById('contactForm');
+    if (!form) return;
+    const ta = form.querySelector('textarea[name="comment"]');
+    if (ta) ta.value = a.dataset.comment;
+    setTimeout(() => { const n = form.querySelector('input[name="name"]'); n && n.focus({ preventScroll: true }); }, 700);
+  }));
+
+  /* ---------- О компании: свет за мышкой на карточках ---------- */
+  document.querySelectorAll('.about-card').forEach(c => c.addEventListener('mousemove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--sx', (e.clientX - r.left) + 'px');
+    c.style.setProperty('--sy', (e.clientY - r.top) + 'px');
+  }));
+
   /* ---------- Появление при прокрутке ---------- */
   if (!reduce && 'IntersectionObserver' in window) {
     document.querySelectorAll('.section-title, .cta-banner-text h2').forEach(el => { split(el, 'chars'); el.classList.add('lv-mask', 'lv-scroll'); });

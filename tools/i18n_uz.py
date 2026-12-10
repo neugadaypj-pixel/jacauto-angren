@@ -102,6 +102,8 @@ TEXT = {
     "Гарантия": "Kafolat",
     "Гарантийное и постгарантийное обслуживание.": "Kafolatli va kafolatdan keyingi xizmat.",
     "Кредит": "Kredit",
+    "Подобрать модель": "Model tanlash", "Записаться на тест-драйв": "Test-drayvga yozilish",
+    "Записаться на ТО": "Texnik xizmatga yozilish", "Задать вопрос": "Savol berish", "Узнать условия": "Shartlarni bilish",
     "Выгодные программы. Оформление за 1 день.": "Qulay dasturlar. 1 kunda rasmiylashtirish.",
     "Готовы выбрать JAC?": "JAC tanlashga tayyormisiz?",
     "Запишитесь на тест-драйв или получите консультацию": "Test-drayvga yoziling yoki maslahat oling",
@@ -128,6 +130,10 @@ TEXT = {
 
 # Значения атрибутов (content, alt, placeholder, aria-label, title)
 ATTR = {
+    "Хочу записаться на тест-драйв": "Test-drayvga yozilmoqchiman",
+    "Хочу записаться на техобслуживание": "Texnik xizmatga yozilmoqchiman",
+    "Вопрос по гарантии": "Kafolat boʻyicha savol",
+    "Хочу узнать условия кредита": "Kredit shartlarini bilmoqchiman",
     "Официальный дилер JAC в Ангрене: 14 моделей от 209 000 000 сум — седаны, кроссоверы, пикапы, "
     "минивэны и коммерческий транспорт. Кредит, тест-драйв, сервис. Тел. 71 200 77 11.":
         "Angrendagi JAC rasmiy dileri: 209 000 000 soʻmdan boshlab 14 ta model — sedanlar, krossoverlar, "
