@@ -27,23 +27,27 @@
     walk(el);
   }
 
-  /* ---------- Кнопки: текст уезжает вверх, снизу приходит такой же ---------- */
+  /* ---------- Кнопки: при наведении цвет растекается кругом от точки, где зашла мышка ---------- */
   document.querySelectorAll('.btn, .header-phone').forEach(btn => {
-    [...btn.childNodes].forEach(n => {
-      if (n.nodeType !== 3 || !n.textContent.trim()) return;
-      const t = n.textContent.trim();
-      const roll = document.createElement('span'); roll.className = 'btn-roll';
-      roll.innerHTML = '<span></span><span aria-hidden="true"></span>';
-      roll.children[0].textContent = t; roll.children[1].textContent = t;
-      n.replaceWith(roll);
-    });
+    const fill = document.createElement('span'); fill.className = 'btn-fill'; fill.setAttribute('aria-hidden', 'true');
+    btn.prepend(fill);
+    const at = e => {
+      const r = btn.getBoundingClientRect();
+      btn.style.setProperty('--fx', (e.clientX - r.left) + 'px');
+      btn.style.setProperty('--fy', (e.clientY - r.top) + 'px');
+      btn.style.setProperty('--fd', Math.hypot(r.width, r.height) * 2.2 + 'px');
+    };
+    btn.addEventListener('mouseenter', at);
+    btn.addEventListener('mouseleave', at);
   });
 
   /* ---------- Первый экран ---------- */
   const hero = document.querySelector('.hero');
   if (hero && !reduce) {
     const line = hero.querySelector('.hero-line');
-    if (line) split(line, 'chars');
+    if (line) { split(line, 'chars'); line.classList.add('lv-mask'); }
+    const txt = hero.querySelector('.hero-text');
+    if (txt) { split(txt, 'chars'); txt.classList.add('lv-read', 'is-in'); }
     const em = hero.querySelector('.hero-sub em');
     const to = em && +em.textContent.replace(/\D/g, '');
     if (to) {
@@ -189,7 +193,15 @@
 
   /* ---------- Появление при прокрутке ---------- */
   if (!reduce && 'IntersectionObserver' in window) {
-    document.querySelectorAll('.section-title, .cta-banner-text h2').forEach(el => { split(el, 'words'); el.classList.add('lv-words'); });
+    document.querySelectorAll('.section-title, .cta-banner-text h2').forEach(el => { split(el, 'chars'); el.classList.add('lv-mask', 'lv-scroll'); });
+    document.querySelectorAll('.section-desc, .about-text > p, .contact-info > p, .cta-banner-text p').forEach(el => { split(el, 'chars'); el.classList.add('lv-read', 'lv-scroll'); });
+    // полоса с типами машин: количество и переход к фильтру
+    document.querySelectorAll('.lv-cats a').forEach(a => {
+      const n = document.querySelectorAll(`.model-card[data-cat="${a.dataset.cat}"]`).length;
+      const b = a.querySelector('b'); if (b) b.textContent = n;
+      a.addEventListener('click', () => { const t = document.querySelector(`.tab-btn[data-filter="${a.dataset.cat}"]`); t && t.click(); });
+      a.classList.add('lv-item');
+    });
     const groups = ['.model-card', '.service-card', '.about-card', '.about-check', '.contact-item', '.footer-col'];
     groups.forEach(sel => {
       const items = [...document.querySelectorAll(sel)];
@@ -198,7 +210,7 @@
     const io = new IntersectionObserver(entries => entries.forEach(en => {
       if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
     }), { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
-    document.querySelectorAll('.lv-words, .lv-item').forEach(el => io.observe(el));
+    document.querySelectorAll('.lv-scroll, .lv-item').forEach(el => io.observe(el));
   }
 
   /* ---------- Шапка прячется при прокрутке вниз ---------- */

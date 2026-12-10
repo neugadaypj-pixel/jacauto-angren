@@ -71,7 +71,7 @@ TEXT = {
     "Автомобили JAC в Узбекистане": "Oʻzbekistonda JAC avtomobillari",
     "От городских кроссоверов до коммерческого транспорта": "Shahar krossoverlaridan tijorat transportigacha",
     "Все модели": "Barcha modellar", "Кроссоверы": "Krossoverlar", "Седаны": "Sedanlar",
-    "Пикапы": "Pikaplar", "Минивэны": "Minivenlar", "Коммерческие": "Tijorat",
+    "Пикапы": "Pikaplar", "Минивэны": "Minivenlar", "Коммерческие": "Tijorat", "Типы автомобилей": "Avtomobil turlari",
     "Не нашли нужную модель? Свяжитесь с нами.": "Kerakli modelni topmadingizmi? Biz bilan bogʻlaning.",
     "Подобрать авто": "Avto tanlash",
     "Официальный дилер": "Rasmiy diler",

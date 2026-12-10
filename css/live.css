@@ -186,3 +186,56 @@ h1,h2,h3,h4,.section-title,.hero-line,.cp-hero h1{font-family:var(--fd);letter-s
   color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35);padding:0 .45em;white-space:nowrap}
 .lv-marquee span:nth-child(3n+1){color:#fff;-webkit-text-stroke:0}
 @media(prefers-reduced-motion:reduce){.lv-status i::after{animation:none}}
+
+/* ===== 10 дек 2026, вечер: спокойная полоса вместо бегущей строки, живой текст, новые кнопки ===== */
+/* Кнопки: без прокрутки текста; заливка кругом от курсора */
+.btn,.header-phone{position:relative;overflow:hidden;isolation:isolate}
+.btn-fill{position:absolute;left:var(--fx,50%);top:var(--fy,50%);width:0;height:0;border-radius:50%;transform:translate(-50%,-50%);
+  background:var(--fill,#1D2024);z-index:-1;pointer-events:none;transition:width .55s cubic-bezier(.22,1,.36,1),height .55s cubic-bezier(.22,1,.36,1)}
+.btn:hover .btn-fill,.header-phone:hover .btn-fill{width:var(--fd,400px);height:var(--fd,400px)}
+.btn .ico{transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.btn:hover .ico{transform:none}
+.btn-primary{--fill:#16181B}
+.btn-primary:hover{background:var(--accent);color:#fff}
+.btn-glass{--fill:#fff}
+.btn-glass:hover{background:rgba(255,255,255,.08);color:#0A0A0A;border-color:#fff}
+.btn-outline{--fill:var(--accent)}
+.btn-outline:hover{background:transparent;color:#fff}
+.btn-white{--fill:#16181B}
+.btn-white:hover{background:#fff;color:#fff}
+.btn-outline-white{--fill:#fff}
+.btn-outline-white:hover{background:transparent;color:#0A0A0A;border-color:#fff}
+.header-phone{--fill:var(--accent)}
+.header-phone:hover{background:rgba(255,255,255,.1)}
+.header.scrolled .header-phone:hover{background:var(--gray-100)}
+
+/* Буквы поднимаются из-под невидимой границы строки */
+.lv-motion .lv-mask .w{overflow:hidden;vertical-align:top;padding:0 .02em .1em;margin:0 -.02em -.1em}
+.lv-motion .lv-mask .c{display:inline-block;opacity:1;filter:none;transform:translateY(115%) rotate(8deg);transform-origin:0 100%}
+.lv-motion .hero-line.lv-mask .c{animation:lvRise .95s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i) * 26ms + 150ms)}
+@keyframes lvRise{to{transform:none}}
+.lv-motion .lv-mask.lv-scroll .c{transition:transform .95s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i) * 18ms)}
+.lv-motion .lv-mask.lv-scroll.is-in .c{transform:none}
+
+/* Абзацы проявляются слово за словом, как при чтении */
+.lv-motion .lv-read .wi{display:inline-block;opacity:.12;transform:translateY(6px);transition:opacity .6s,transform .7s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i) * 22ms)}
+.lv-motion .lv-read.is-in .wi{opacity:1;transform:none}
+.lv-motion .hero-text.lv-read{opacity:1;animation:none;transform:none}
+.lv-motion .hero-text.lv-read .wi{transition-delay:calc(var(--i) * 22ms + 900ms)}
+
+/* Спокойная полоса с типами машин вместо бегущей строки */
+.lv-cats{background:var(--dark);border-top:1px solid rgba(255,255,255,.08)}
+.lv-cats .container{display:grid;grid-template-columns:repeat(5,1fr)}
+.lv-cats a{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:22px 20px;color:rgba(255,255,255,.75);
+  font-size:15px;font-weight:500;border-left:1px solid rgba(255,255,255,.08);transition:color .3s,background-color .3s}
+.lv-cats a:last-child{border-right:1px solid rgba(255,255,255,.08)}
+.lv-cats a b{font-family:var(--fd);font-weight:600;font-size:22px;color:#fff;font-variant-numeric:tabular-nums}
+.lv-cats a:hover{color:#fff;background:rgba(255,255,255,.04)}
+@media(max-width:900px){.lv-cats .container{grid-template-columns:repeat(3,1fr)}.lv-cats a{padding:16px 14px;font-size:14px}.lv-cats a b{font-size:18px}}
+@media(max-width:560px){.lv-cats .container{grid-template-columns:1fr 1fr}.lv-cats a:nth-child(5){grid-column:span 2}}
+
+/* Абзацы — буква за буквой (просьба владельца) */
+.lv-motion .lv-read .c{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(3px);
+  transition:opacity .35s,transform .5s cubic-bezier(.22,1,.36,1),filter .35s;transition-delay:calc(var(--i) * 9ms)}
+.lv-motion .lv-read.is-in .c{opacity:1;transform:none;filter:none}
+.lv-motion .hero-text.lv-read .c{transition-delay:calc(var(--i) * 9ms + 900ms)}

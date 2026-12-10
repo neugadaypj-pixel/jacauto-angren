@@ -117,7 +117,7 @@ def head(lang, path, title, desc, og_type, og_image, extra=""):
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("lv-motion")</script>
     <link rel="stylesheet" href="/css/style.css?v=20261210b">
-    <link rel="stylesheet" href="/css/live.css?v=6">
+    <link rel="stylesheet" href="/css/live.css?v=8">
 {extra}</head>
 <body>
 """
@@ -170,7 +170,7 @@ def consent_block(lang):
 
 
 def scripts():
-    return '<script src="/js/main.js"></script><script src="/js/live.js?v=4"></script>\n</body>\n</html>\n'
+    return '<script src="/js/main.js"></script><script src="/js/live.js?v=6"></script>\n</body>\n</html>\n'
 
 
 # --------------------------------------------------------------------------
@@ -379,7 +379,7 @@ def translate_index(text, models_uz):
     text = re.sub(r'href="/(models/|privacy\.html|#)', r'href="/uz/\1', text)
     text = text.replace('<a href="/" class="logo">', '<a href="/uz/" class="logo">')
     text = text.replace(lang_switch("ru", "/"), lang_switch("uz", "/"))
-    text = text.replace("&lang=ru_RU", "&lang=uz_UZ")  # язык Яндекс-карты
+    text = text.replace("&lang=ru_RU", "&lang=uz_UZ").replace('aria-label="Типы автомобилей"', 'aria-label="Avtomobil turlari"')  # язык Яндекс-карты
     text = replace_block(text, "cards", cards_html("uz", models_uz))
     text = replace_block(text, "options", "".join(f"<option>{e(m['name'])}</option>" for m in models_uz))
     left = [s for s in re.findall(r">([^<]*[А-Яа-яЁё][^<]*)<", re.sub(r"<script.*?</script>", "", text, flags=re.S))]
