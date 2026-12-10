@@ -347,7 +347,7 @@ def translate_index(text, models_uz):
     text = re.sub(r'href="/(models/|privacy\.html|#)', r'href="/uz/\1', text)
     text = text.replace('<a href="/" class="logo">', '<a href="/uz/" class="logo">')
     text = text.replace(lang_switch("ru", "/"), lang_switch("uz", "/"))
-    text = text.replace("&hl=ru&", "&hl=uz&")
+    text = text.replace("&lang=ru_RU", "&lang=uz_UZ")  # язык Яндекс-карты
     text = replace_block(text, "cards", cards_html("uz", models_uz))
     text = replace_block(text, "options", "".join(f"<option>{e(m['name'])}</option>" for m in models_uz))
     left = [s for s in re.findall(r">([^<]*[А-Яа-яЁё][^<]*)<", re.sub(r"<script.*?</script>", "", text, flags=re.S))]
