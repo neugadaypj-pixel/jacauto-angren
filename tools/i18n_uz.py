@@ -78,8 +78,8 @@ TEXT = {
     "Прямые поставки с заводской гарантией": "Zavod kafolati bilan toʻgʻridan-toʻgʻri yetkazib berish",
     "Сервисный центр": "Servis markazi",
     "Оригинальные запчасти и квалифицированное ТО": "Original ehtiyot qismlar va malakali texnik xizmat",
-    "Индивидуальный подход": "Individual yondashuv",
-    "Кредитование и лизинг": "Kredit va lizing",
+    "Кредит и лизинг": "Kredit va lizing",
+    "Подберём удобные условия оплаты": "Qulay toʻlov shartlarini tanlab beramiz",
     "О компании": "Kompaniya haqida",
     "Мы — официальный дилер JAC в Узбекистане. Современные, надёжные и технологичные автомобили для "
     "города, семьи и бизнеса.":
