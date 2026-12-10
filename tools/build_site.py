@@ -47,7 +47,13 @@ def price_number(price: str) -> int:
     return int(re.sub(r"\D", "", price))
 
 
+PRICE_ON_REQUEST = {"ru": "Цена по запросу", "uz": "Narxi soʻrov boʻyicha"}
+
+
 def price_text(m, lang):
+    """Цена для показа; "hide_price": true в models.json прячет цену («по запросу»)."""
+    if m.get("hide_price"):
+        return PRICE_ON_REQUEST[lang]
     return m["price"] if lang == "ru" else m["price"].replace("сум", "soʻm")
 
 
@@ -177,18 +183,20 @@ def model_page(lang, m, models):
     w, h = img_size(ROOT / "images" / "cars" / f"{slug}.webp")
     img_url = f"{SITE}/images/cars/{slug}.webp"
 
-    title = t["model_title"].format(name=m["name"], price=m["price"])
-    desc = t["model_desc"].format(name=m["name"], tag=lower_first(m["tag"]), price=m["price"], phone=PHONE_TEXT)
+    shown = {"ru": "по запросу", "uz": "soʻrov boʻyicha"}[lang] if m.get("hide_price") else m["price"]
+    title = t["model_title"].format(name=m["name"], price=shown)
+    desc = t["model_desc"].format(name=m["name"], tag=lower_first(m["tag"]), price=shown, phone=PHONE_TEXT)
+    offer = {"@type": "Offer", "availability": "https://schema.org/InStock", "url": url,
+             "seller": {"@type": "AutoDealer", "name": "JAC MOTORS ANGREN", "url": SITE + p + "/"}}
+    if not m.get("hide_price"):
+        offer = {"@type": "Offer", "price": price_number(m["price"]), "priceCurrency": "UZS", **{
+            k: v for k, v in offer.items() if k != "@type"}}
 
     product = {
         "@context": "https://schema.org", "@type": "Product", "name": m["name"],
         "brand": {"@type": "Brand", "name": "JAC"}, "category": m["tag"], "description": m["desc"],
         "image": img_url, "url": url,
-        "offers": {
-            "@type": "Offer", "price": price_number(m["price"]), "priceCurrency": "UZS",
-            "availability": "https://schema.org/InStock", "url": url,
-            "seller": {"@type": "AutoDealer", "name": "JAC MOTORS ANGREN", "url": SITE + p + "/"},
-        },
+        "offers": offer,
     }
     crumbs = {
         "@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -391,6 +399,7 @@ def main():
     if missing:
         raise SystemExit(f"нет узбекского текста для: {missing}")
     models_uz = [localized(m, "uz", uz_data) for m in models]
+    models = [{**m, "price": price_text(m, "ru")} for m in models]
 
     for lang, ms in (("ru", models), ("uz", models_uz)):
         base = ROOT if lang == "ru" else ROOT / "uz"

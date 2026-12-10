@@ -66,7 +66,7 @@ TEXT = {
         "muddatli toʻlov, test-drayv, zavod kafolati va servis.",
     "Смотреть модели": "Modellarni koʻrish",
     "JAC JS8 · кроссовер, 7 мест": "JAC JS8 · krossover, 7 oʻrin",
-    "313 650 000 сум": "313 650 000 soʻm",
+    "313 950 000 сум": "313 950 000 soʻm",
     "Модельный ряд": "Model qatori",
     "Автомобили JAC в Узбекистане": "Oʻzbekistonda JAC avtomobillari",
     "От городских кроссоверов до коммерческого транспорта": "Shahar krossoverlaridan tijorat transportigacha",
@@ -128,9 +128,9 @@ TEXT = {
 
 # Значения атрибутов (content, alt, placeholder, aria-label, title)
 ATTR = {
-    "Официальный дилер JAC в Ангрене: 13 моделей от 205 000 000 сум — седаны, кроссоверы, пикапы, "
+    "Официальный дилер JAC в Ангрене: 13 моделей от 209 000 000 сум — седаны, кроссоверы, пикапы, "
     "минивэны и коммерческий транспорт. Кредит, тест-драйв, сервис. Тел. 71 200 77 11.":
-        "Angrendagi JAC rasmiy dileri: 205 000 000 soʻmdan boshlab 13 ta model — sedanlar, krossoverlar, "
+        "Angrendagi JAC rasmiy dileri: 209 000 000 soʻmdan boshlab 13 ta model — sedanlar, krossoverlar, "
         "pikaplar, minivenlar va tijorat transporti. Kredit, test-drayv, servis. Tel. 71 200 77 11.",
     "Автомобили JAC в Ангрене — JAC MOTORS ANGREN": "JAC avtomobillari Angrenda — JAC MOTORS ANGREN",
     "Каталог автомобилей JAC, цены, тест-драйв и сервис в Ангрене. Свяжитесь с нами для консультации.":
@@ -147,8 +147,8 @@ ATTR = {
 
 # Куски со вложенной разметкой
 RAW = [
-    ('<span class="hero-sub">от <em>205 000 000 сум</em></span>',
-     '<span class="hero-sub"><em>205 000 000 soʻm</em>dan boshlab</span>'),
+    ('<span class="hero-sub">от <em>209 000 000 сум</em></span>',
+     '<span class="hero-sub"><em>209 000 000 soʻm</em>dan boshlab</span>'),
     (UI["ru"]["consent_html"].format(url="/privacy.html"), UI["uz"]["consent_html"].format(url="/privacy.html")),
     ("JAC MOTORS ANGREN. Все права защищены. ·", "JAC MOTORS ANGREN. Barcha huquqlar himoyalangan. ·"),
 ]
