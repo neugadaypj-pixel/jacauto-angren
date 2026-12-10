@@ -38,7 +38,7 @@ def hero_a(ms):
 <p class="hero-text ha-in" style="--d:3">{len(ms)} моделей: седаны, кроссоверы, пикапы, минивэны и коммерческий транспорт. Кредит и рассрочка, тест-драйв, заводская гарантия и сервис.</p>
 <div class="hero-btns ha-in" style="--d:4"><a href="#models" class="btn btn-primary">{CAR} Смотреть модели</a><a href="tel:+998712007711" class="btn btn-glass">{PHONE} 71 200 77 11</a></div>
 </div>
-<a href="/models/js8/" class="hero-car"><img src="/images/cars/js8.webp" alt="Кроссовер JAC JS8 — 7 мест, 1.5 Turbo 180 л.с." width="1000" height="463" fetchpriority="high"><span class="ha-sheen" aria-hidden="true"></span><span class="hero-car-label"><span>JAC JS8 · кроссовер, 7 мест</span><em>{e(js8["price"])}</em></span></a>
+<a href="/models/js8/" class="hero-car"><img src="/images/cars/js8.webp" alt="Кроссовер JAC JS8 — 7 мест, 1.5 Turbo 180 л.с." width="1000" height="590" fetchpriority="high"><span class="ha-sheen" aria-hidden="true"></span><span class="hero-car-label"><span>JAC JS8 · кроссовер, 7 мест</span><em>{e(js8["price"])}</em></span></a>
 </div></section>""".replace(f"{low:,}", f"{low:,}".replace(",", " "))
 
 

@@ -44,7 +44,6 @@ section{position:relative}
 .rd-btn-line:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
 .rd-badge{display:inline-block;vertical-align:middle;margin-left:8px;font-family:var(--fb);font-style:normal;font-size:12px;font-weight:700;letter-spacing:0;line-height:1;padding:5px 9px;border-radius:999px;background:var(--accent);color:#fff}
-.v3 .rd-badge{border-radius:0}
 
 /* Фильтры */
 .rd-filters{display:flex;flex-wrap:wrap;gap:8px}

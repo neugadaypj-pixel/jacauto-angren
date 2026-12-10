@@ -27,7 +27,8 @@ CAT_ONE = {"commercial": "Коммерческий", "crossovers": "Кроссо
 FONTS = {
     1: "family=Unbounded:wght@400;600;800&family=Onest:wght@400;500;600;700",
     2: "family=Exo+2:ital,wght@0,500;0,700;0,800;1,700&family=Golos+Text:wght@400;500;600;700",
-    3: "family=Tektur:wght@500;700;900&family=IBM+Plex+Sans:wght@400;500;600&family=Archivo:wdth,wght@125,800",
+    3: "family=Rubik:wght@400;500;600;700;800;900&family=Archivo:wdth,wght@125,800",
+    4: "family=Manrope:wght@400;500;600;700;800&family=Archivo:wdth,wght@125,800",
 }
 
 
@@ -86,8 +87,8 @@ def head(n, title_extra=""):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{FONTS[n]}&display=swap" rel="stylesheet">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("rd-motion")</script>
-<link rel="stylesheet" href="/css/rd-base.css">
-<link rel="stylesheet" href="/css/rd{n}.css">
+<link rel="stylesheet" href="/css/rd-base.css?v=2">
+<link rel="stylesheet" href="/css/rd{n}.css?v=3">
 </head>
 <body class="v{n}">
 <a class="rd-skip" href="#models">Перейти к моделям</a>
@@ -149,7 +150,7 @@ def footer(ms):
 </div>
 <p class="rd-copy">© 2026 JAC MOTORS ANGREN · <a href="/privacy.html">Политика конфиденциальности</a></p>
 </div></footer>
-<script src="/js/rd-common.js"></script>
+<script src="/js/rd-common.js?v=2"></script>
 """
 
 
@@ -208,7 +209,7 @@ def v1(ms):
 <div class="v1-ctas" data-reveal style="--d:8"><a class="rd-btn rd-btn-main" href="#models">Смотреть модели</a><a class="rd-btn rd-btn-line" href="{PHONE_HREF}">{icon("phone-alt")} {PHONE}</a></div>
 </div>
 <a class="v1-plinth" href="{hero_m['url']}" data-reveal style="--d:3">
-<img src="{hero_m['img']}" alt="JAC JS8 — кроссовер на 7 мест" width="1000" height="463" fetchpriority="high">
+<img src="{hero_m['img']}" alt="JAC JS8 — кроссовер на 7 мест" width="1000" height="590" fetchpriority="high">
 <span class="v1-plinth-cap"><b>JAC JS8</b><span>кроссовер, 7 мест</span><em>{e(hero_m['price'])}</em></span>
 </a>
 </div>
@@ -236,7 +237,7 @@ def v1(ms):
 <div data-reveal>{form(ms)}</div>
 </div></section>
 </main>
-""" + footer(ms) + '<script src="/js/rd1.js"></script>\n</body></html>\n'
+""" + footer(ms) + '<script src="/js/rd1.js?v=2"></script>\n</body></html>\n'
 
 
 # ---------------------------------------------------------------- Вариант 2 «Ангрен»
@@ -302,7 +303,7 @@ def v2(ms):
 <div><h2 data-split="words">Ждём в салоне</h2>{contacts_list()}{ymap()}</div>
 </div></section>
 </main>
-""" + footer(ms) + '<script src="/js/rd2.js"></script>\n</body></html>\n'
+""" + footer(ms) + '<script src="/js/rd2.js?v=2"></script>\n</body></html>\n'
 
 
 # ---------------------------------------------------------------- Вариант 3 «Индустриал»
@@ -366,16 +367,66 @@ def v3(ms):
 <div data-reveal>{form(ms, "Оставьте номер — перезвоним")}</div>
 </div></section>
 </main>
-""" + footer(ms) + '<script src="/js/rd3.js"></script>\n</body></html>\n'
+""" + footer(ms) + '<script src="/js/rd3.js?v=2"></script>\n</body></html>\n'
+
+
+# ---------------------------------------------------------------- Вариант 4 «Витрина»
+
+def v4(ms):
+    import build_preview
+    hero = build_preview.hero_b(build_preview.models())
+    aisles = ""
+    for i, (cat, label) in enumerate(CATS):
+        group = [m for m in ms if m["cat"] == cat]
+        if not group:
+            continue
+        cards = "".join(f"""<a class="v4-card" href="{m['url']}">
+<span class="v4-card-img"><img src="{m['card']}" alt="{e(m['name'])}" width="640" height="400" loading="lazy"></span>
+<span class="v4-card-name">{e(m['name'])}{badge(m)}</span><span class="v4-card-spec">{e(spec_line(m))}</span>
+<span class="v4-card-price">{e(m['price'])}</span></a>""" for m in group)
+        aisles += f"""<div class="v4-aisle" data-reveal>
+<div class="v4-aisle-head"><h3>{label}</h3><span>{len(group)} {"модель" if len(group) == 1 else "модели" if len(group) < 5 else "моделей"}</span>
+<div class="v4-arrows"><button type="button" class="v4-arrow" data-dir="-1" aria-label="Назад">{icon("arrow-right")}</button><button type="button" class="v4-arrow" data-dir="1" aria-label="Вперёд">{icon("arrow-right")}</button></div></div>
+<div class="v4-row">{cards}</div></div>"""
+    benefits = "".join(f'<li data-reveal style="--d:{i}"><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(BENEFITS))
+    steps = "".join(f'<li data-reveal style="--d:{i}"><b>{i + 1}</b><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(STEPS))
+    return (head(4).replace('<link rel="stylesheet" href="/css/rd-base.css?v=2">',
+                            '<link rel="stylesheet" href="/css/hero-variants.css?v=20261210">\n<link rel="stylesheet" href="/css/rd-base.css?v=2">')
+            + header() + f"""<main>
+{hero}
+
+<section class="v4-cat" id="models"><div class="rd-wrap">
+<div class="v4-cat-head"><h2 data-split="words">Модельный ряд по типам</h2><p data-reveal>Листайте ряды вбок — как будто идёте по салону.</p></div>
+{aisles}
+</div></section>
+
+<section class="v4-credit" id="buy"><div class="rd-wrap v4-credit-in" data-reveal>
+<div><h2>Кредит и рассрочка</h2><p>Подберём программу банка под ваш бюджет и поможем собрать документы. Звоните или оставьте заявку — расскажем условия на сегодня.</p></div>
+<div class="v4-credit-btns"><a class="rd-btn rd-btn-main" href="#contact">Узнать условия</a><a class="rd-btn rd-btn-line" href="{PHONE_HREF}">{icon("phone-alt")} {PHONE}</a></div>
+</div></section>
+
+<section class="v4-ben" id="service"><div class="rd-wrap">
+<h2 data-split="words">Почему у нас</h2>
+<ul class="v4-benlist">{benefits}</ul>
+<h2 class="v4-steps-title" data-split="words">Как купить</h2>
+<ol class="v4-steplist">{steps}</ol>
+</div></section>
+
+<section class="v4-contact" id="contact"><div class="rd-wrap v4-contact-grid">
+<div><h2 data-split="words">Приезжайте в салон</h2>{contacts_list()}{ymap()}</div>
+<div data-reveal>{form(ms)}</div>
+</div></section>
+</main>
+""" + footer(ms) + '<script src="/js/hero-variants.js?v=20261210"></script><script src="/js/rd4.js?v=2"></script>\n</body></html>\n')
 
 
 def main():
     ms = load_models()
-    for n, fn in ((1, v1), (2, v2), (3, v3)):
+    for n, fn in ((1, v1), (2, v2), (3, v3), (4, v4)):
         out = ROOT / "preview" / str(n) / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(fn(ms), encoding="utf-8")
-    print("готово: preview/1/, preview/2/, preview/3/")
+    print("готово: preview/1/ … preview/4/")
 
 
 if __name__ == "__main__":
