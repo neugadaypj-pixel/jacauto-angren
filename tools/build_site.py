@@ -341,7 +341,7 @@ def spec_short(m, lang):
     tidy = lambda v: re.sub(r"\s*\(.*?\)", "", v).replace(" бензин", "").replace(" benzin", "").replace(" + электромотор", " + электро").strip()
     parts = [tidy(get("power")), tidy(get("engine"))]
     if get("seats"):
-        n = int(re.sub(r"\D", "", get("seats")) or 0)
+        n = int((re.match(r"\s*(\d+)", get("seats")) or [0, 0])[1])
         if lang == "uz":
             parts.append(f"{n} oʻrin")
         else:
