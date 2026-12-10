@@ -32,17 +32,17 @@
  "m3l": {
   "tag": "Mikroavtobus (9 oʻrin)",
   "desc": "JAC M3 Plus — 9 oʻrinli yoʻlovchi mikroavtobusi. 1.8VVT benzinli dvigatel, 133 o.k. (98 kVt), 5 pogʻonali mexanik uzatmalar qutisi. Oʻrindiqlar joylashuvi 2+2+2+3. Konditsioner. Kafolat 3 yil yoki 100 000 km.",
-  "specs": [["Dvigatel","1.8VVT benzin"],["Quvvat","133 o.k. (98 kVt)"],["Ekologik sinf","Yevro-5"],["Uzatmalar qutisi","5 pogʻonali mexanik"],["Oʻrinlar soni","9 (2+2+2+3)"],["Jihozlangan massa","1 700 kg"],["Gabaritlar","5115×1765×1900 mm"],["Yoqilgʻi baki","55 l"],["Kafolat","3 yil / 100 000 km"]]
+  "specs": [["Dvigatel","1.8VVT benzin"],["Quvvat","133 o.k. (98 kVt)"],["Ekologik sinf","Yevro-5"],["Uzatmalar qutisi","5 pogʻonali mexanik"],["Yuritma","Old"],["Oʻrinlar soni","9 (2+2+2+3)"],["Jihozlangan massa","1 700 kg"],["Gabaritlar","5115×1765×1900 mm"],["Yoqilgʻi baki","55 l"],["Kafolat","3 yil / 100 000 km"]]
  },
  "m4": {
   "tag": "Miniven (9 oʻrin)",
   "desc": "JAC M4 Refine — 9 oʻrinli qulay miniven. 2.0L dvigatel, 136 o.k., 5 pogʻonali mexanik uzatmalar qutisi, orqa yuritma. Yoqilgʻi sarfi 9 l/100 km. Klirens 170 mm. Kafolat 3 yil yoki 100 000 km.",
-  "specs": [["Dvigatel","2.0L benzin"],["Quvvat","136 o.k."],["Uzatmalar qutisi","5 pogʻonali mexanik"],["Yuritma","Orqa"],["Oʻrinlar soni","9"],["Yoqilgʻi sarfi","9 l/100 km"],["Klirens","170 mm"],["Yukxona hajmi","600 l"],["Kafolat","3 yil / 100 000 km"]]
+  "specs": [["Dvigatel","2.0L benzin"],["Quvvat","136 o.k."],["Uzatmalar qutisi","5 pogʻonali mexanik"],["Yuritma","Old"],["Oʻrinlar soni","9"],["Yoqilgʻi sarfi","9 l/100 km"],["Klirens","170 mm"],["Yukxona hajmi","600 l"],["Kafolat","3 yil / 100 000 km"]]
  },
  "m3": {
   "tag": "Furgon (2 oʻrin)",
   "desc": "JAC M3 Van — tijorat furgoni. 1.8VVT benzinli dvigatel, 133 o.k. (98 kVt), 5 pogʻonali mexanik uzatmalar qutisi. 2 oʻrin. Gabaritlari 5115×1765×1900 mm. Kafolat 3 yil yoki 100 000 km.",
-  "specs": [["Dvigatel","1.8VVT benzin"],["Quvvat","133 o.k. (98 kVt)"],["Ekologik sinf","Yevro-5"],["Uzatmalar qutisi","5 pogʻonali mexanik"],["Oʻrinlar soni","2"],["Jihozlangan massa","1 378 kg"],["Gabaritlar","5115×1765×1900 mm"],["Yoqilgʻi baki","55 l"],["Kafolat","3 yil / 100 000 km"]]
+  "specs": [["Dvigatel","1.8VVT benzin"],["Quvvat","133 o.k. (98 kVt)"],["Ekologik sinf","Yevro-5"],["Uzatmalar qutisi","5 pogʻonali mexanik"],["Yuritma","Old"],["Oʻrinlar soni","2"],["Jihozlangan massa","1 378 kg"],["Gabaritlar","5115×1765×1900 mm"],["Yoqilgʻi baki","55 l"],["Kafolat","3 yil / 100 000 km"]]
  },
  "x200b": {
   "tag": "Bortli yuk mashinasi",
