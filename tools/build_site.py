@@ -114,8 +114,10 @@ def head(lang, path, title, desc, og_type, og_image, extra=""):
     <link rel="icon" href="/jac-motors-logo.png" sizes="32x32"><link rel="apple-touch-icon" href="/jac-motors-logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/style.css?v=20261210">
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("lv-motion")</script>
+    <link rel="stylesheet" href="/css/style.css?v=20261210b">
+    <link rel="stylesheet" href="/css/live.css?v=4">
 {extra}</head>
 <body>
 """
@@ -168,7 +170,7 @@ def consent_block(lang):
 
 
 def scripts():
-    return '<script src="/js/main.js"></script>\n</body>\n</html>\n'
+    return '<script src="/js/main.js"></script><script src="/js/live.js?v=2"></script>\n</body>\n</html>\n'
 
 
 # --------------------------------------------------------------------------
@@ -323,6 +325,34 @@ def replace_block(text, name, content):
     return pattern.sub(lambda mo: mo.group(1) + "\n" + content + "\n" + mo.group(2), text)
 
 
+SPEC_KEYS = {
+    "power": ("Мощность", "Мощность электромотора", "Quvvat", "Elektromotor quvvati"),
+    "engine": ("Двигатель", "Dvigatel"),
+    "seats": ("Количество мест", "Oʻrinlar soni"),
+    "load": ("Грузоподъёмность", "Yuk koʻtarish"),
+    "drive": ("Привод", "Yuritma"),
+}
+
+
+def spec_short(m, lang):
+    """Короткая строка характеристик для карточки: мощность · двигатель · места/груз/привод."""
+    s = dict(m["specs"])
+    get = lambda k: next((s[x] for x in SPEC_KEYS[k] if x in s), "")
+    tidy = lambda v: re.sub(r"\s*\(.*?\)", "", v).replace(" бензин", "").replace(" benzin", "").replace(" + электромотор", " + электро").strip()
+    parts = [tidy(get("power")), tidy(get("engine"))]
+    if get("seats"):
+        n = int(re.sub(r"\D", "", get("seats")) or 0)
+        if lang == "uz":
+            parts.append(f"{n} oʻrin")
+        else:
+            parts.append(f"{n} места" if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else f"{n} мест")
+    elif get("load"):
+        parts.append(tidy(get("load")))
+    elif get("drive"):
+        parts.append(tidy(get("drive")))
+    return " · ".join(x for x in parts if x)
+
+
 def cards_html(lang, models):
     t = UI[lang]
     p = prefix(lang)
@@ -330,8 +360,8 @@ def cards_html(lang, models):
         f'<div class="model-card" data-cat="{m["category"]}"><div class="model-img">'
         + (f'<span class="model-badge">{BADGE[lang]}</span>' if m.get("badge") else "") +
         f'<img src="/images/cars/{m["slug"]}-card.webp" alt="{e(m["name"])} — {e(lower_first(m["tag"]))}" '
-        f'width="640" height="400" loading="lazy"></div><div class="model-info"><h3>{e(m["name"])}</h3>'
-        f'<p>{e(m["price"])}</p><a href="{p}/models/{m["slug"]}/" class="model-link">{t["more"]} '
+        f'width="640" height="400" loading="lazy"></div><div class="model-info"><span class="model-cat">{e(m["tag"])}</span><h3>{e(m["name"])}</h3>'
+        f'<span class="model-spec">{e(spec_short(m, lang))}</span><p>{e(m["price"])}</p><a href="{p}/models/{m["slug"]}/" class="model-link">{t["more"]} '
         f'<i class="fas fa-arrow-right"></i></a></div></div>'
         for m in models
     )
@@ -367,7 +397,7 @@ def build_index(models, models_uz):
     path.write_text(text, encoding="utf-8")
     out = ROOT / "uz" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(translate_index(text, models_uz), encoding="utf-8")
+    out.write_text(convert_html(translate_index(text, models_uz)), encoding="utf-8")
 
 
 def build_sitemap(models):

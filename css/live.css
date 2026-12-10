@@ -1,0 +1,149 @@
+/* «Живой» слой основного сайта (10 дек 2026): шрифты Unbounded + Onest, появление первого экрана,
+   смена машин в карточке, нажатие кнопок, появление текста при прокрутке. Подключается после style.css. */
+:root{--font:'Onest',-apple-system,BlinkMacSystemFont,sans-serif;--fd:'Unbounded','Onest',sans-serif}
+body{font-family:var(--font)}
+h1,h2,h3,h4,.section-title,.hero-line,.cp-hero h1{font-family:var(--fd);letter-spacing:-.02em}
+.section-title{font-size:clamp(26px,3.6vw,42px);font-weight:600;line-height:1.12}
+.hero-line{font-size:clamp(28px,4vw,50px);font-weight:600;line-height:1.08}
+.hero-sub{font-family:var(--font)}
+.model-info h3{font-size:18px;font-weight:600}
+.about-card h3,.service-card h3{font-size:16px;font-weight:600}
+.cta-banner-text h2{font-weight:600}
+.footer-col h4{font-family:var(--fd);font-weight:600}
+
+/* Подписи над заголовками — обычным регистром, без разрядки */
+.section-tag,.hero-badge{text-transform:none;letter-spacing:0;font-size:15px;font-weight:600}
+.hero-badge{display:inline-flex;align-items:center;gap:10px}
+.hero-badge::before{content:"";width:22px;height:2px;background:currentColor}
+
+/* Убираем шаблонные украшения */
+.about-card-num{display:none}
+.about-card::after,.service-card::after{display:none}
+.cta-banner-inner::before{display:none}
+.about-card-icon,.service-icon-wrap{background:none;border:0;width:auto;height:auto;min-width:0;border-radius:0;font-size:24px;justify-content:flex-start}
+.service-icon-wrap{margin-bottom:16px}
+.about-card,.service-card{box-shadow:none}
+.service-card{transition:border-color .3s,background-color .3s}
+.service-card:hover{border-color:var(--primary)}
+.contact-icon{background:none;width:auto;min-width:22px;height:auto;justify-content:flex-start}
+
+/* ---------- Кнопки: без прыжков и свечения; текст «прокручивается», нажатие чувствуется ---------- */
+.btn,.header-phone,.social-btn,.tab-btn,.carousel-arrow{transition:background-color .25s,color .25s,border-color .25s,transform .18s cubic-bezier(.3,.7,.4,1)}
+.btn:hover,.btn-primary:hover,.btn-glass:hover,.btn-outline:hover,.btn-white:hover,.header-phone:hover,.social-btn:hover{transform:none;box-shadow:none}
+.btn:active,.header-phone:active,.social-btn:active,.tab-btn:active,.carousel-arrow:active{transform:scale(.96);transition-duration:.07s}
+.btn-primary:hover{background:#B9230F}
+.btn-roll{position:relative;display:inline-block;overflow:hidden;vertical-align:top;line-height:1.3}
+.btn-roll>span{display:block;transition:transform .5s cubic-bezier(.65,0,.2,1)}
+.btn-roll>span+span{position:absolute;left:0;top:100%}
+.btn:hover .btn-roll>span,.header-phone:hover .btn-roll>span{transform:translateY(-100%)}
+.btn .ico{transition:transform .5s cubic-bezier(.65,0,.2,1)}
+.btn:hover .ico{transform:translateX(2px)}
+
+/* ---------- Первый экран ---------- */
+.hero::after{content:"";position:absolute;inset:-20%;z-index:0;pointer-events:none;
+  background:radial-gradient(34% 40% at 74% 48%,rgba(224,49,26,.16),transparent 70%);
+  animation:lvDrift 16s ease-in-out infinite alternate}
+@keyframes lvDrift{to{transform:translate3d(-5%,4%,0) scale(1.08)}}
+.hero-car-media{position:relative;display:block;aspect-ratio:1440/800}
+.hero-car img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.hero-car-label{position:relative;overflow:hidden}
+.hero-car-label>span,.hero-car-label>em{display:block;transition:transform .5s cubic-bezier(.65,0,.2,1),opacity .4s}
+.hero-car-label.is-out>span,.hero-car-label.is-out>em{transform:translateY(-110%);opacity:0}
+.hero-car-label.is-pre>span,.hero-car-label.is-pre>em{transform:translateY(110%);opacity:0;transition:none}
+.hero-car-progress{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+.hero-car.is-playing .hero-car-progress{animation:lvProgress var(--lv-time,5s) linear forwards}
+@keyframes lvProgress{to{transform:scaleX(1)}}
+.hero-car.is-tilting{transition:transform .25s ease-out}
+
+/* Смена машины: старая уезжает влево, новая въезжает справа */
+.hero-car img.lv-out{animation:lvCarOut .55s cubic-bezier(.55,0,.75,.2) forwards}
+.hero-car img.lv-in{animation:lvCarIn 1s cubic-bezier(.22,1,.36,1) both}
+@keyframes lvCarOut{to{transform:translateX(-22%);opacity:0;filter:blur(3px) drop-shadow(0 18px 22px rgba(0,0,0,.55))}}
+@keyframes lvCarIn{from{transform:translateX(24%);opacity:0;filter:blur(3px) drop-shadow(0 18px 22px rgba(0,0,0,.55))}}
+
+/* Появление при загрузке (только если включено движение) */
+.lv-motion .hero-badge,.lv-motion .hero-sub,.lv-motion .hero-text,.lv-motion .hero-btns>*{opacity:0;transform:translateY(22px);animation:lvUp .9s cubic-bezier(.22,1,.36,1) forwards}
+.lv-motion .hero-badge{animation-delay:.1s}
+.lv-motion .hero-sub{animation-delay:.75s}
+.lv-motion .hero-text{animation-delay:.9s}
+.lv-motion .hero-btns>*:nth-child(1){animation-delay:1.05s}
+.lv-motion .hero-btns>*:nth-child(2){animation-delay:1.15s}
+@keyframes lvUp{to{opacity:1;transform:none}}
+.lv-motion .hero-line .c{display:inline-block;opacity:0;transform:translateY(.5em) rotate(6deg);filter:blur(6px);
+  animation:lvChar .8s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i) * 28ms + 200ms)}
+@keyframes lvChar{to{opacity:1;transform:none;filter:none}}
+.lv-motion .hero-car{animation:lvCard 1.2s cubic-bezier(.22,1,.36,1) .45s both}
+@keyframes lvCard{from{opacity:0;transform:translateX(70px) perspective(1200px) rotateY(-10deg)}}
+.lv-motion .hero-car img:first-child{animation:lvDrive 1.6s cubic-bezier(.22,1,.36,1) .6s both}
+@keyframes lvDrive{from{transform:translateX(10%) scale(1.04)}}
+.w{display:inline-block;white-space:nowrap}
+
+/* ---------- Появление при прокрутке ---------- */
+.reveal-up{transform:translateY(24px)}
+.reveal-left{transform:translateX(-28px)}
+.reveal-right{transform:translateX(28px)}
+.reveal-up,.reveal-left,.reveal-right{transition:opacity .9s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
+.lv-motion .lv-words .w{overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.lv-motion .lv-words .wi{display:inline-block;transform:translateY(108%);transition:transform 1s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i) * 60ms + 80ms)}
+.lv-motion .lv-words.is-in .wi{transform:none}
+.lv-motion .lv-item{opacity:0;transform:translateY(26px);transition:opacity .8s,transform 1s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--k,0) * 80ms)}
+.lv-motion .lv-item.is-in{opacity:1;transform:none}
+.lv-motion .model-card.lv-item .model-img img{transform:translateX(12%);opacity:0;transition:transform 1.3s cubic-bezier(.22,1,.36,1),opacity .8s;transition-delay:calc(var(--k,0) * 80ms + 150ms)}
+.lv-motion .model-card.lv-item.is-in .model-img img{transform:none;opacity:1}
+
+/* Карточка модели: машина чуть «подъезжает», а не увеличивается */
+.model-card:hover{transform:translateY(-4px)}
+.model-card:hover .model-img img,.lv-motion .model-card.lv-item.is-in:hover .model-img img{transform:translateX(4%)}
+.model-card .model-img img{transition:transform .7s cubic-bezier(.22,1,.36,1)}
+
+/* Шапка прячется при прокрутке вниз и возвращается при прокрутке вверх */
+.header{transition:transform .45s cubic-bezier(.22,1,.36,1),background-color .4s,box-shadow .4s}
+.header.lv-hide{transform:translateY(-100%)}
+
+@media(prefers-reduced-motion:reduce){
+  .hero::after,.hero-car-progress{animation:none}
+  .hero-car img.lv-out,.hero-car img.lv-in{animation:none}
+}
+.hero-car-label b{font-weight:700}
+.hero-car-label i{font-style:normal;font-weight:500;opacity:.6}
+
+/* ---------- Карточки моделей в стиле preview/3: белые скруглённые плитки на светло-сером ---------- */
+.models{background:#F4F4F6}
+@media(min-width:1100px){.models-grid{grid-template-columns:repeat(4,1fr);gap:16px}}
+.model-card{display:flex;flex-direction:column;border:0;border-radius:24px;box-shadow:none;background:#fff;
+  transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.22,1,.36,1)}
+.model-card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -20px rgba(23,23,27,.3);border-color:transparent}
+.model-img{background:#fff;padding:14px 16px 0;aspect-ratio:16/10}
+.model-info{display:flex;flex-direction:column;flex:1;padding:6px 20px 22px}
+.model-cat{font-size:13px;color:#66666E;line-height:1.4}
+.model-info h3{font-size:19px;margin:4px 0 6px;line-height:1.2}
+.model-spec{font-size:14px;color:#66666E;line-height:1.45;margin-bottom:14px}
+.model-info>p{margin:auto 0 10px;color:var(--primary);font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.model-link{font-size:14px}
+.tab-btn{background:#fff;border-color:transparent}
+.tab-btn.active,.tab-btn:hover{background:var(--primary);border-color:var(--primary)}
+.model-badge{left:16px;top:14px}
+
+/* ---------- Белая карточка-«подиум» в первом экране, как в preview/1 ---------- */
+.hero .hero-car{background:#fff;border-radius:28px;padding:30px 28px 22px;color:#1D2024;overflow:hidden;
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.hero .hero-car::before{display:none}
+.hero .hero-car::after{content:"";position:absolute;inset:0;z-index:2;left:0;right:0;top:0;bottom:0;height:auto;border-radius:0;
+  background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.85) 50%,transparent 62%);transform:translateX(-130%);pointer-events:none;
+  animation:lvSheen 8s ease-in-out 2.4s infinite}
+@keyframes lvSheen{0%{transform:translateX(-130%)}16%,100%{transform:translateX(130%)}}
+.hero .hero-car img{filter:drop-shadow(0 14px 14px rgba(0,0,0,.18))}
+.hero-car img.lv-out{animation-name:lvCarOutW}
+.hero-car img.lv-in{animation-name:lvCarInW}
+@keyframes lvCarOutW{to{transform:translateX(-22%);opacity:0;filter:blur(3px) drop-shadow(0 14px 14px rgba(0,0,0,.18))}}
+@keyframes lvCarInW{from{transform:translateX(24%);opacity:0;filter:blur(3px) drop-shadow(0 14px 14px rgba(0,0,0,.18))}}
+.hero .hero-car-label{color:#1D2024;border-top:1px solid #E2E4E8;margin-top:10px;padding:14px 0 0}
+.hero .hero-car-label b{font-family:var(--fd);font-weight:600}
+.hero .hero-car-label i{color:#6A717B;opacity:1}
+.hero .hero-car-label em{color:var(--accent);font-weight:700}
+@media(max-width:900px){.hero .hero-car{padding:18px 16px 14px;border-radius:20px}}
+@media(prefers-reduced-motion:reduce){.hero .hero-car::after{animation:none;display:none}}
+.hero .hero-car-progress{left:28px;right:28px;width:auto;bottom:10px;height:2px;border-radius:2px}
+@media(max-width:900px){.hero .hero-car-progress{left:16px;right:16px;bottom:6px}}
+.hero .hero-car-label em{white-space:nowrap}
+@media(max-width:560px){.hero .hero-car-label{flex-direction:column;gap:2px;font-size:13.5px}}

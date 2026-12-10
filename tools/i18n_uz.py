@@ -58,7 +58,7 @@ MODEL_NAMES_UZ = {
 TEXT = {
     "Главная": "Bosh sahifa", "Модели": "Modellar", "О нас": "Biz haqimizda", "Сервис": "Servis",
     "Контакты": "Kontaktlar",
-    "Официальный дилер JAC · Ангрен": "JAC rasmiy dileri · Angren",
+    "Официальный дилер JAC в Ангрене": "Angrendagi rasmiy JAC dileri",
     "Автомобили JAC в Ангрене": "JAC avtomobillari Angrenda",
     "14 моделей: седаны, кроссоверы, пикапы, минивэны и коммерческий транспорт. Кредит и рассрочка, "
     "тест-драйв, заводская гарантия и сервис.":
