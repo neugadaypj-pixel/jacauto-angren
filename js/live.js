@@ -85,7 +85,8 @@
     };
     if (models[0] && label) setLabel(models[0]);
     if (models.length > 1 && media && label) {
-      models.forEach(m => { const i = new Image(); i.src = m.img; });
+      // следующую машину грузим заранее, но только одну и после загрузки страницы
+      const preload = k => { const i = new Image(); i.decoding = 'async'; i.src = models[k % models.length].img; };
       let idx = 0, timer = null, busy = false, hover = false, visible = true;
       const show = next => {
         if (busy) return; busy = true;
@@ -110,6 +111,7 @@
         card.classList.remove('is-playing'); card.offsetWidth;
         if (reduce || hover || !visible || document.hidden) return;
         card.classList.add('is-playing');
+        preload(idx + 1);
         timer = setTimeout(() => { show((idx + 1) % models.length); setTimeout(restart, 600); }, TIME);
       };
       card.addEventListener('mouseenter', () => { hover = true; restart(); });

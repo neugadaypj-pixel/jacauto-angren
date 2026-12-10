@@ -147,3 +147,13 @@ h1,h2,h3,h4,.section-title,.hero-line,.cp-hero h1{font-family:var(--fd);letter-s
 @media(max-width:900px){.hero .hero-car-progress{left:16px;right:16px;bottom:6px}}
 .hero .hero-car-label em{white-space:nowrap}
 @media(max-width:560px){.hero .hero-car-label{flex-direction:column;gap:2px;font-size:13.5px}}
+
+/* Без красных линий (просьба владельца 10 дек 2026) */
+.hero-badge::before,.section-tag::before{display:none}
+.section-tag{padding-left:0}
+.nav-link::after{background:currentColor;opacity:.5}
+.hero .hero-car-progress{background:#1D2024;opacity:.12}
+/* Картинки не прячем — показываем сразу, как загрузились */
+.lv-motion .model-card.lv-item .model-img img{opacity:1;transform:none;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.lv-motion .hero-car{animation-delay:.15s}
+.lv-motion .hero-car img:first-child{animation-delay:.25s}
