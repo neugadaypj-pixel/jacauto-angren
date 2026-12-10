@@ -1,0 +1,126 @@
+/* Общая основа вариантов редизайна. Цвета и шрифты задаёт каждый вариант (rd1/rd2/rd3.css). */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--fb);font-size:17px;line-height:1.6;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{font-family:var(--fd);line-height:1.1;font-weight:700}
+h2{font-size:clamp(30px,4.2vw,52px);letter-spacing:-.01em}
+.ico{width:1em;height:1em;fill:currentColor;flex-shrink:0;vertical-align:-.125em}
+.rd-wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.rd-skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--accent);color:#fff;padding:10px 16px;border-radius:8px}
+.rd-skip:focus{top:12px}
+section{position:relative}
+
+/* Шапка */
+.rd-header{position:fixed;inset:0 0 auto;z-index:100;transition:background .35s,box-shadow .35s,backdrop-filter .35s}
+.rd-header-in{display:flex;align-items:center;gap:28px;height:76px}
+.rd-logo{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-weight:700;font-size:15px}
+.rd-logo img{height:30px;width:auto;filter:var(--logo-filter,none)}
+.rd-menu{display:flex;gap:26px;margin-left:auto;font-weight:500;font-size:15px}
+.rd-menu a{position:relative;padding:6px 0}
+.rd-menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.rd-menu a:hover::after{transform:scaleX(1);transform-origin:left}
+.rd-phone{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;transition:background .25s,color .25s,border-color .25s}
+.rd-phone:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.rd-burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:none;cursor:pointer;position:relative}
+.rd-burger i,.rd-burger i::before,.rd-burger i::after{position:absolute;left:12px;right:12px;height:2px;background:currentColor;border-radius:2px;transition:transform .3s,opacity .3s}
+.rd-burger i{top:21px}
+.rd-burger i::before,.rd-burger i::after{content:"";left:0;right:0}
+.rd-burger i::before{top:-6px}.rd-burger i::after{top:6px}
+.menu-open .rd-burger i{background:transparent}
+.menu-open .rd-burger i::before{transform:translateY(6px) rotate(45deg)}
+.menu-open .rd-burger i::after{transform:translateY(-6px) rotate(-45deg)}
+
+/* Кнопки */
+.rd-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:var(--btn-radius,999px);font-weight:700;font-size:16px;cursor:pointer;border:1.5px solid transparent;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.rd-btn:active{transform:scale(.98)}
+.rd-btn-main{background:var(--accent);color:#fff}
+.rd-btn-main:hover{background:var(--accent-dark)}
+.rd-btn-line{border-color:currentColor}
+.rd-btn-line:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.rd-badge{display:inline-block;vertical-align:middle;margin-left:8px;font-family:var(--fb);font-style:normal;font-size:12px;font-weight:700;letter-spacing:0;line-height:1;padding:5px 9px;border-radius:999px;background:var(--accent);color:#fff}
+.v3 .rd-badge{border-radius:0}
+
+/* Фильтры */
+.rd-filters{display:flex;flex-wrap:wrap;gap:8px}
+.rd-filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;font-weight:600;font-size:15px;transition:background .25s,color .25s,border-color .25s}
+.rd-filters button:hover{border-color:var(--ink)}
+.rd-filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* Форма */
+.rd-form{display:grid;gap:14px;padding:32px;border-radius:var(--card-radius,20px);background:var(--surface);color:var(--surface-ink,var(--ink))}
+.rd-form h3{font-size:26px}
+.rd-form-note{color:var(--muted);font-size:15px;margin-top:-6px}
+.rd-field{display:grid;gap:6px;font-size:14px;font-weight:600}
+.rd-field input,.rd-field select,.rd-field textarea{width:100%;min-height:50px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--field-line,var(--line));background:var(--field-bg,transparent);font-size:16px;font-weight:400;transition:border-color .2s}
+.rd-field textarea{resize:vertical}
+.rd-field input:focus,.rd-field select:focus,.rd-field textarea:focus{outline:none;border-color:var(--accent)}
+.rd-field [aria-invalid="true"]{border-color:var(--accent)}
+.rd-consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.rd-consent input{width:20px;height:20px;flex-shrink:0;accent-color:var(--accent);margin-top:1px}
+.rd-consent input[aria-invalid="true"]{outline:2px solid var(--accent)}
+.rd-consent a{text-decoration:underline}
+.rd-form-status{font-size:14px;color:var(--muted);min-height:1em}
+.rd-form-status.is-error{color:var(--accent)}
+.rd-form-ok{text-align:center;padding:48px 0}
+.rd-form-ok strong{font-family:var(--fd);font-size:26px;display:block;margin-bottom:8px}
+
+/* Контакты и карта */
+.rd-contacts{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;margin:28px 0}
+.rd-contacts li{font-size:16px}
+.rd-contacts span{display:block;font-size:13px;color:var(--muted);margin-bottom:2px}
+.rd-contacts a{font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.rd-map{display:grid;gap:14px}
+.rd-map iframe{width:100%;height:340px;border:0;border-radius:var(--card-radius,20px);background:var(--line)}
+.rd-map .rd-btn{justify-self:start}
+
+/* Подвал */
+.rd-footer{padding:64px 0 28px;font-size:15px}
+.rd-footer-grid{display:grid;grid-template-columns:1.2fr 1.6fr 1fr;gap:40px}
+.rd-footer h4{font-size:15px;margin-bottom:14px}
+.rd-footer p{margin-bottom:10px;color:var(--footer-muted,var(--muted))}
+.rd-footer a:hover{color:var(--accent)}
+.rd-footer-logo{height:30px;width:auto;margin-bottom:14px;filter:var(--logo-filter,none)}
+.rd-footer-models{columns:2;column-gap:24px}
+.rd-footer-models li{margin-bottom:6px;break-inside:avoid}
+.rd-copy{margin-top:40px;padding-top:20px;border-top:1px solid var(--footer-line,var(--line));font-size:13px;color:var(--footer-muted,var(--muted))}
+.rd-copy a{text-decoration:underline}
+
+/* Анимации текста и появления (только если движение не отключено) */
+[data-split] .w{display:inline-block;white-space:nowrap}
+.rd-motion [data-split="words"] .w{overflow:hidden;vertical-align:top;padding-bottom:.06em}
+.rd-motion [data-split="words"] .wi{display:inline-block;transform:translateY(105%);transition:transform .9s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i) * 70ms)}
+.rd-motion [data-split="words"].is-in .wi{transform:none}
+.rd-motion [data-split="chars"] .c{display:inline-block;opacity:0;transform:translateY(.5em) rotate(6deg);filter:blur(6px);transition:opacity .6s,transform .8s cubic-bezier(.22,1,.36,1),filter .6s;transition-delay:calc(var(--i) * 32ms + 150ms)}
+.rd-motion [data-split="chars"].is-in .c{opacity:1;transform:none;filter:none}
+.rd-motion [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .9s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--d,0) * 90ms)}
+.rd-motion [data-reveal].is-in{opacity:1;transform:none}
+
+@media(max-width:960px){
+  .rd-menu{position:fixed;inset:0;z-index:-1;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;padding:0 32px;
+    background:var(--bg);font-family:var(--fd);font-size:34px;font-weight:700;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+  .menu-open .rd-menu{opacity:1;visibility:visible}
+  .menu-open{overflow:hidden}
+  .rd-burger{display:block}
+  .rd-phone{margin-left:auto}
+  .rd-footer-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  body{font-size:16px}
+  .rd-wrap{padding:0 18px}
+  .rd-header-in{height:64px;gap:10px}
+  .rd-logo span{display:none}
+  .rd-phone{padding:0;width:44px;height:44px;justify-content:center}
+  .rd-phone span{display:none}
+  .rd-btn{width:100%}
+  .rd-form{padding:22px}
+  .rd-contacts{grid-template-columns:1fr;gap:14px}
+  .rd-map iframe{height:280px}
+  .rd-map .rd-btn{justify-self:stretch}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}

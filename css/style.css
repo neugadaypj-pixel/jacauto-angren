@@ -818,3 +818,18 @@ html.menu-open{overflow:hidden}
 .header.scrolled .lang-switch{color:var(--primary);border-color:var(--gray-200)}
 .header.scrolled .lang-switch:hover{color:var(--white)}
 @media(max-width:480px){.header-right{gap:10px}.lang-switch{min-width:40px;height:36px;padding:0 10px;font-size:12px}}
+
+/* Метка «Новинка» на карточке модели */
+.model-img{position:relative}
+.model-badge{position:absolute;left:14px;top:14px;z-index:2;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;line-height:1}
+
+/* Первый экран: машина без белой карточки — стоит в «студийном» свете (10 дек 2026) */
+.hero-car{position:relative;isolation:isolate;background:none;box-shadow:none;padding:24px 0 0;border-radius:0}
+.hero-car::before{content:"";position:absolute;z-index:-1;left:-6%;right:-6%;top:-8%;bottom:12%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.26),rgba(255,255,255,.07) 60%,transparent 100%)}
+.hero-car::after{content:"";position:absolute;z-index:-1;left:6%;right:6%;bottom:46px;height:44px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.22),transparent)}
+.hero-car img{filter:drop-shadow(0 18px 22px rgba(0,0,0,.55))}
+.hero-car-label{color:#fff;border-top:1px solid rgba(255,255,255,.16);margin-top:14px;padding-top:12px}
+.hero-car-label em{color:var(--accent2)}
+@media(max-width:900px){.hero-car{padding:12px 0 0}.hero-car::after{bottom:40px}}

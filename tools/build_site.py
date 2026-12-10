@@ -47,6 +47,7 @@ def price_number(price: str) -> int:
     return int(re.sub(r"\D", "", price))
 
 
+BADGE = {"ru": "Новинка", "uz": "Yangi"}
 PRICE_ON_REQUEST = {"ru": "Цена по запросу", "uz": "Narxi soʻrov boʻyicha"}
 
 
@@ -114,7 +115,7 @@ def head(lang, path, title, desc, og_type, og_image, extra=""):
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/style.css?v=20261210">
 {extra}</head>
 <body>
 """
@@ -327,6 +328,7 @@ def cards_html(lang, models):
     p = prefix(lang)
     return "\n".join(
         f'<div class="model-card" data-cat="{m["category"]}"><div class="model-img">'
+        + (f'<span class="model-badge">{BADGE[lang]}</span>' if m.get("badge") else "") +
         f'<img src="/images/cars/{m["slug"]}-card.webp" alt="{e(m["name"])} — {e(lower_first(m["tag"]))}" '
         f'width="640" height="400" loading="lazy"></div><div class="model-info"><h3>{e(m["name"])}</h3>'
         f'<p>{e(m["price"])}</p><a href="{p}/models/{m["slug"]}/" class="model-link">{t["more"]} '

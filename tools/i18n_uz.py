@@ -60,9 +60,9 @@ TEXT = {
     "Контакты": "Kontaktlar",
     "Официальный дилер JAC · Ангрен": "JAC rasmiy dileri · Angren",
     "Автомобили JAC в Ангрене": "JAC avtomobillari Angrenda",
-    "13 моделей: седаны, кроссоверы, пикапы, минивэны и коммерческий транспорт. Кредит и рассрочка, "
+    "14 моделей: седаны, кроссоверы, пикапы, минивэны и коммерческий транспорт. Кредит и рассрочка, "
     "тест-драйв, заводская гарантия и сервис.":
-        "13 ta model: sedanlar, krossoverlar, pikaplar, minivenlar va tijorat transporti. Kredit va "
+        "14 ta model: sedanlar, krossoverlar, pikaplar, minivenlar va tijorat transporti. Kredit va "
         "muddatli toʻlov, test-drayv, zavod kafolati va servis.",
     "Смотреть модели": "Modellarni koʻrish",
     "JAC JS8 · кроссовер, 7 мест": "JAC JS8 · krossover, 7 oʻrin",
@@ -128,9 +128,9 @@ TEXT = {
 
 # Значения атрибутов (content, alt, placeholder, aria-label, title)
 ATTR = {
-    "Официальный дилер JAC в Ангрене: 13 моделей от 209 000 000 сум — седаны, кроссоверы, пикапы, "
+    "Официальный дилер JAC в Ангрене: 14 моделей от 209 000 000 сум — седаны, кроссоверы, пикапы, "
     "минивэны и коммерческий транспорт. Кредит, тест-драйв, сервис. Тел. 71 200 77 11.":
-        "Angrendagi JAC rasmiy dileri: 209 000 000 soʻmdan boshlab 13 ta model — sedanlar, krossoverlar, "
+        "Angrendagi JAC rasmiy dileri: 209 000 000 soʻmdan boshlab 14 ta model — sedanlar, krossoverlar, "
         "pikaplar, minivenlar va tijorat transporti. Kredit, test-drayv, servis. Tel. 71 200 77 11.",
     "Автомобили JAC в Ангрене — JAC MOTORS ANGREN": "JAC avtomobillari Angrenda — JAC MOTORS ANGREN",
     "Каталог автомобилей JAC, цены, тест-драйв и сервис в Ангрене. Свяжитесь с нами для консультации.":

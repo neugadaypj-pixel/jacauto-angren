@@ -1,4 +1,9 @@
 {
+ "js6": {
+  "tag": "Gibrid krossover",
+  "desc": "JAC JS6 PHEV — rozetkadan quvvatlanadigan gibrid: 1.5L benzinli dvigatel va 150 kVt (300 Nm) elektromotor, DHT uzatmalar qutisi. Faqat elektrda 120 km gacha, umumiy yurish zaxirasi 1150 km gacha (NEDC). 0–100 km/soat 7.3 soniyada. 21.68 kVt·soat batareya, rozetkadan va tezkor quvvatlash. Panorama tom, 360° kameralar, charm salon, oʻrindiq va rul isitgichi. Yukxona 455–1146 l.",
+  "specs": [["Turi","Rozetkali gibrid (PHEV)"],["Dvigatel","1.5L benzin + elektromotor"],["Elektromotor quvvati","150 kVt (204 o.k.)"],["Aylantiruvchi moment","300 Nm"],["Uzatmalar qutisi","DHT"],["Elektrda yurish zaxirasi","120 km (NEDC)"],["Umumiy yurish zaxirasi","1150 km (NEDC)"],["0–100 km/soat","7.3 s"],["Batareya","21.68 kVt·soat"],["Oʻrinlar soni","5"],["Gabaritlar","4605×1890×1700 mm"],["Yukxona","455–1146 l"],["Shinalar","235/50 R19"],["Jihozlar","Panorama, 360° kameralar, charm, isitgich"]]
+ },
  "j7": {
   "tag": "Biznes-sedan",
   "desc": "JAC J7 — 1.5L turbodvigatelli, 150 o.k. quvvatli nafis sedan. Yoqilgʻi sarfi 7.5–10 l/100 km. Multirul, kruiz-nazorat, Auto Hold, orqa kamera, ABS+EBD. Yukxona 520–1510 l. Shinalar 215/50R17.",

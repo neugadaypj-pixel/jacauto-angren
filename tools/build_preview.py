@@ -45,6 +45,7 @@ def hero_a(ms):
 # Модели на «витрине» варианта B — в порядке владельца; три цифры под машиной
 SHOWCASE = [
     ("x200b", "X200", [("Мощность", "мощность"), ("Грузоподъёмность", "грузоподъёмность"), ("Двигатель", "двигатель")]),
+    ("js6", "JS6", [("Мощность электромотора", "электромотор"), ("Запас хода на электричестве", "на электричестве"), ("Разгон 0–100 км/ч", "до 100 км/ч")]),
     ("js8", "JS8", [("Мощность", "мощность"), ("Количество мест", "мест"), ("Двигатель", "двигатель")]),
     ("t9", "T9", [("Мощность", "мощность"), ("Коробка передач", "коробка"), ("Двигатель", "двигатель")]),
     ("t8", "T8", [("Мощность", "мощность"), ("Привод", "привод"), ("Двигатель", "двигатель")]),
@@ -52,7 +53,7 @@ SHOWCASE = [
     ("m4", "M4", [("Мощность", "мощность"), ("Количество мест", "мест"), ("Двигатель", "двигатель")]),
 ]
 
-SHORT_TAG = {"x200b": "грузовик", "js8": "кроссовер", "t9": "пикап", "t8": "пикап 4×4", "rf8": "минивэн", "m4": "минивэн, 9 мест"}
+SHORT_TAG = {"x200b": "грузовик", "js6": "гибрид, новинка", "js8": "кроссовер", "t9": "пикап", "t8": "пикап 4×4", "rf8": "минивэн", "m4": "минивэн, 9 мест"}
 
 
 def clean(v):
@@ -104,7 +105,7 @@ def page(base, hero, variant):
     text = re.sub(r'<section class="hero" id="home">.*?</section>', lambda _: hero, base, count=1, flags=re.S)
     text = re.sub(r'\s*<link rel="(canonical|alternate)"[^>]*>', "", text)
     text = text.replace("<head>", '<head>\n    <meta name="robots" content="noindex, nofollow">\n    <link rel="canonical" href="https://jac-motors.uz/">', 1)
-    extra = '    <link rel="stylesheet" href="/css/hero-variants.css">\n'
+    extra = '    <link rel="stylesheet" href="/css/hero-variants.css?v=20261210">\n'
     if variant == "b":
         extra = ('    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&display=swap" rel="stylesheet">\n'
                  + extra)
