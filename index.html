@@ -30,7 +30,7 @@
     <script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("lv-motion")</script>
     <link rel="icon" href="/jac-motors-logo.png" sizes="32x32"><link rel="apple-touch-icon" href="/jac-motors-logo.png">
     <link rel="stylesheet" href="/css/style.css?v=20261211">
-    <link rel="stylesheet" href="/css/live.css?v=19">
+    <link rel="stylesheet" href="/css/live.css?v=20">
 </head>
 <body>
 <header class="header" id="header"><div class="container header-inner">
@@ -50,7 +50,9 @@
 </div></section>
 
 <section class="models" id="models"><div class="container"><div class="section-header reveal-up"><span class="section-tag">Модельный ряд</span><h2 class="section-title">Автомобили JAC в Узбекистане</h2><p class="section-desc">От городских кроссоверов до коммерческого транспорта</p></div>
-<div class="model-tabs reveal-up"><button class="tab-btn active" data-filter="all">Все модели</button><button class="tab-btn" data-filter="commercial">Коммерческие</button><button class="tab-btn" data-filter="crossovers">Кроссоверы</button><button class="tab-btn" data-filter="sedans">Седаны</button><button class="tab-btn" data-filter="pickups">Пикапы</button><button class="tab-btn" data-filter="minivans">Минивэны</button></div>
+<div class="model-tabs reveal-up" role="group" aria-label="Тип кузова"><!-- BUILD:tabs -->
+<button type="button" class="cat-chip active" data-filter="all" aria-pressed="true"><span class="cat-pic cat-pic-all" aria-hidden="true"><b>14</b></span><span class="cat-name">Все модели</span></button><button type="button" class="cat-chip" data-filter="crossovers" aria-pressed="false"><span class="cat-pic"><img src="/images/cars/js8-thumb.webp" alt="" width="88" height="44" loading="lazy"></span><span class="cat-name">Кроссоверы <i>2</i></span></button><button type="button" class="cat-chip" data-filter="sedans" aria-pressed="false"><span class="cat-pic"><img src="/images/cars/j7-thumb.webp" alt="" width="88" height="44" loading="lazy"></span><span class="cat-name">Седаны <i>1</i></span></button><button type="button" class="cat-chip" data-filter="pickups" aria-pressed="false"><span class="cat-pic"><img src="/images/cars/t8-thumb.webp" alt="" width="88" height="44" loading="lazy"></span><span class="cat-name">Пикапы <i>2</i></span></button><button type="button" class="cat-chip" data-filter="minivans" aria-pressed="false"><span class="cat-pic"><img src="/images/cars/rf8-thumb.webp" alt="" width="88" height="44" loading="lazy"></span><span class="cat-name">Минивэны <i>3</i></span></button><button type="button" class="cat-chip" data-filter="commercial" aria-pressed="false"><span class="cat-pic"><img src="/images/cars/x200b-thumb.webp" alt="" width="88" height="44" loading="lazy"></span><span class="cat-name">Коммерческие <i>6</i></span></button>
+<!-- /BUILD:tabs --></div>
 <div class="models-carousel reveal-up"><button class="carousel-arrow carousel-prev" id="carouselPrev" aria-label="Предыдущий"><svg class="ico" aria-hidden="true"><use href="/images/icons.svg#chevron-left"/></svg></button><div class="models-grid" id="modelsGrid">
 <!-- BUILD:cards -->
 <div class="model-card" data-cat="commercial"><div class="model-img"><img src="/images/cars/x200b-card.webp" alt="JAC X200 Бортовой — бортовой грузовик" width="640" height="400" loading="lazy"></div><div class="model-info"><span class="model-cat">Бортовой грузовик</span><h3>JAC X200 Бортовой</h3><span class="model-spec">147 л.с. · 2.0L · 1 845 кг</span><p>248 640 000 сум</p><a href="/models/x200b/" class="model-link">Подробнее <svg class="ico" aria-hidden="true"><use href="/images/icons.svg#arrow-right"/></svg></a></div></div>
@@ -102,4 +104,4 @@
 <div class="footer-col"><h4>Модели</h4><ul><li><a href="/models/x200b/">JAC X200</a></li><li><a href="/models/js6/">JAC JS6 PHEV</a></li><li><a href="/models/js8/">JAC JS8</a></li><li><a href="/models/t9/">JAC T9</a></li><li><a href="/models/t8/">JAC T8</a></li><li><a href="/models/j7/">JAC J7</a></li><li><a href="/models/rf8/">JAC RF8</a></li><li><a href="/models/m4/">JAC M4 Refine</a></li><li><a href="/models/m3l/">JAC M3 Plus</a></li><li><a href="/models/m3/">JAC M3 Van</a></li><li><a href="/models/sunrayb/">JAC Sunray</a></li></ul></div>
 <div class="footer-col"><h4>Контакты</h4><ul class="footer-contacts"><li><svg class="ico" aria-hidden="true"><use href="/images/icons.svg#phone-alt"/></svg> <a href="tel:+998712007711">71 200 77 11</a></li><li><svg class="ico" aria-hidden="true"><use href="/images/icons.svg#envelope"/></svg> <a href="mailto:jacmotorsangren@gmail.com">jacmotorsangren@gmail.com</a></li><li><svg class="ico" aria-hidden="true"><use href="/images/icons.svg#map-marker-alt"/></svg> Ташкентская область, г. Ангрен, ул. Охангарон, 107</li></ul></div></div>
 <div class="footer-bottom"><p>&copy; 2026 JAC MOTORS ANGREN. Все права защищены. · <a href="/privacy.html">Политика конфиденциальности</a></p></div></div></footer>
-<script src="/js/main.js?v=2"></script><script src="/js/live.js?v=9"></script></body></html>
+<script src="/js/main.js?v=4"></script><script src="/js/live.js?v=10"></script></body></html>

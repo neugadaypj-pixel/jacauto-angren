@@ -42,13 +42,14 @@ function initRevealAnimations() {
 
 /* --- Model filter tabs --- */
 function initModelTabs() {
-    const tabs = document.querySelectorAll('.tab-btn');
+    const tabs = document.querySelectorAll('.model-tabs [data-filter]');
     const cards = document.querySelectorAll('.model-card');
     if (!tabs.length || !cards.length) return;
     tabs.forEach(tab => {
         tab.addEventListener('click', () => {
-            tabs.forEach(t => t.classList.remove('active'));
+            tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-pressed', 'false'); });
             tab.classList.add('active');
+            tab.setAttribute('aria-pressed', 'true');
             const filter = tab.dataset.filter;
             cards.forEach((card, i) => {
                 if (filter === 'all' || card.dataset.cat === filter) {
@@ -61,6 +62,9 @@ function initModelTabs() {
             });
             // Rebuild carousel dots after filtering
             if (window.rebuildCarouselDots) window.rebuildCarouselDots();
+            // Карусель — к первой машине выбранного типа
+            const grid = document.getElementById('modelsGrid');
+            if (grid) grid.scrollTo({ left: 0 });
         });
     });
 }

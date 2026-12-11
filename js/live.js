@@ -235,7 +235,7 @@
     document.querySelectorAll('.lv-cats a').forEach(a => {
       const n = document.querySelectorAll(`.model-card[data-cat="${a.dataset.cat}"]`).length;
       const b = a.querySelector('b'); if (b) b.textContent = n;
-      a.addEventListener('click', () => { const t = document.querySelector(`.tab-btn[data-filter="${a.dataset.cat}"]`); t && t.click(); });
+      a.addEventListener('click', () => { const t = document.querySelector(`.model-tabs [data-filter="${a.dataset.cat}"]`); t && t.click(); });
       a.classList.add('lv-item');
     });
     const groups = ['.model-card', '.service-card', '.about-card', '.about-check', '.contact-item', '.footer-col'];

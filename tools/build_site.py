@@ -118,7 +118,7 @@ def head(lang, path, title, desc, og_type, og_image, extra=""):
     <link rel="preload" href="/fonts/rubik-{FONT_SUBSET[lang]}.woff2" as="font" type="font/woff2" crossorigin>
     <script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("lv-motion")</script>
     <link rel="stylesheet" href="/css/style.css?v=20261211">
-    <link rel="stylesheet" href="/css/live.css?v=19">
+    <link rel="stylesheet" href="/css/live.css?v=20">
 {extra}</head>
 <body>
 """
@@ -171,7 +171,7 @@ def consent_block(lang):
 
 
 def scripts():
-    return '<script src="/js/main.js?v=2"></script><script src="/js/live.js?v=9"></script>\n</body>\n</html>\n'
+    return '<script src="/js/main.js?v=4"></script><script src="/js/live.js?v=10"></script>\n</body>\n</html>\n'
 
 
 # --------------------------------------------------------------------------
@@ -364,6 +364,46 @@ OPTION_GROUPS = [
 ]
 
 
+# Плитки фильтра над каталогом: фото машины этого типа и число моделей
+TAB_PHOTO = {"crossovers": "js8", "sedans": "j7", "pickups": "t8", "minivans": "rf8", "commercial": "x200b"}
+TAB_ALL = {"ru": "Все модели", "uz": "Barcha modellar"}
+THUMB_BOX = (176, 88)  # 88×44 на экране, ×2 для чётких экранов
+
+
+def make_thumb(slug):
+    """images/cars/<slug>-thumb.webp — машина без белых полей, вписана в THUMB_BOX."""
+    src = ROOT / "images" / "cars" / f"{slug}-card.webp"
+    out = ROOT / "images" / "cars" / f"{slug}-thumb.webp"
+    if out.exists() and out.stat().st_mtime >= src.stat().st_mtime:
+        return
+    with Image.open(src) as im:
+        im = im.convert("RGB")
+        mask = im.point(lambda v: 255 if v < 245 else 0).convert("L")
+        box = mask.getbbox() or (0, 0, *im.size)
+        car = im.crop(box)
+        car.thumbnail(THUMB_BOX, Image.LANCZOS)
+        canvas = Image.new("RGB", THUMB_BOX, (255, 255, 255))
+        canvas.paste(car, ((THUMB_BOX[0] - car.width) // 2, (THUMB_BOX[1] - car.height) // 2))
+        canvas.save(out, "WEBP", quality=82, method=6)
+
+
+def tabs_html(lang, models):
+    chips = [f'<button type="button" class="cat-chip active" data-filter="all" aria-pressed="true">'
+             f'<span class="cat-pic cat-pic-all" aria-hidden="true"><b>{len(models)}</b></span>'
+             f'<span class="cat-name">{TAB_ALL[lang]}</span></button>']
+    for cat, label in OPTION_GROUPS:
+        n = sum(1 for m in models if m["category"] == cat)
+        if not n:
+            continue
+        slug = TAB_PHOTO[cat]
+        make_thumb(slug)
+        chips.append(
+            f'<button type="button" class="cat-chip" data-filter="{cat}" aria-pressed="false">'
+            f'<span class="cat-pic"><img src="/images/cars/{slug}-thumb.webp" alt="" width="88" height="44" loading="lazy"></span>'
+            f'<span class="cat-name">{label[lang]} <i>{n}</i></span></button>')
+    return "".join(chips)
+
+
 def options_html(lang, models):
     """Модели для формы заявки: по группам, с ценой. В заявку уходит только название (value)."""
     known = {cat for cat, _ in OPTION_GROUPS}
@@ -410,6 +450,7 @@ def translate_index(text, models_uz):
     text = text.replace("&lang=ru_RU", "&lang=uz_UZ").replace('aria-label="Типы автомобилей"', 'aria-label="Avtomobil turlari"')  # язык Яндекс-карты
     text = replace_block(text, "cards", cards_html("uz", models_uz))
     text = replace_block(text, "options", options_html("uz", models_uz))
+    text = replace_block(text, "tabs", tabs_html("uz", models_uz))
     left = [s for s in re.findall(r">([^<]*[А-Яа-яЁё][^<]*)<", re.sub(r"<script.*?</script>", "", text, flags=re.S))]
     if left:
         raise SystemExit("в uz/index.html остался русский текст: " + " | ".join(s.strip() for s in left[:5]))
@@ -421,6 +462,7 @@ def build_index(models, models_uz):
     text = path.read_text(encoding="utf-8")
     text = replace_block(text, "cards", cards_html("ru", models))
     text = replace_block(text, "options", options_html("ru", models))
+    text = replace_block(text, "tabs", tabs_html("ru", models))
     text = convert_html(text)
     path.write_text(text, encoding="utf-8")
     out = ROOT / "uz" / "index.html"

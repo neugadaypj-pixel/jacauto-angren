@@ -501,3 +501,31 @@ h1,h2,h3,h4,.section-title,.hero-line,.cp-hero h1{font-family:var(--fd);letter-s
   /* появление при прокрутке — только плавно проявляются, без сдвига снизу */
   .lv-motion .model-card.lv-item{transform:none}
 }
+
+/* ---------- Фильтр по типу кузова: плитки с фото и числом моделей ---------- */
+.model-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:40px}
+.cat-chip{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:112px;padding:10px 14px 12px;
+  border:2px solid transparent;border-radius:18px;background:#fff;color:var(--primary);font:inherit;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:border-color .25s,box-shadow .3s,transform .3s cubic-bezier(.22,1,.36,1)}
+.cat-pic{display:grid;place-items:center;width:88px;height:44px}
+.cat-pic img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.cat-pic-all b{font-family:var(--fd);font-size:32px;font-weight:700;line-height:1;color:var(--accent);letter-spacing:-.02em}
+.cat-name{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap}
+.cat-name i{font-style:normal;min-width:20px;padding:1px 6px;border-radius:999px;background:var(--gray-100);color:#5F6670;font-size:12px;font-weight:700;text-align:center;transition:background-color .25s,color .25s}
+.cat-chip.active{border-color:var(--accent);box-shadow:0 14px 28px -18px rgba(224,49,26,.6)}
+.cat-chip.active .cat-name i{background:var(--accent);color:#fff}
+.cat-chip:focus-visible{outline:3px solid rgba(224,49,26,.35);outline-offset:2px}
+@media(hover:hover){
+  .cat-chip:hover{transform:translateY(-2px);box-shadow:0 14px 28px -18px rgba(23,23,27,.35)}
+  .cat-chip:hover .cat-pic img{transform:translateX(4%)}
+  .cat-chip.active:hover{box-shadow:0 14px 28px -18px rgba(224,49,26,.6)}
+}
+.cat-chip:active{transform:scale(.97)}
+/* Телефон: один ряд, листается пальцем вбок */
+@media(max-width:768px){
+  .model-tabs{flex-wrap:nowrap;justify-content:flex-start;gap:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+    margin:0 -16px 24px;padding:4px 16px 10px;scroll-padding:0 16px;scroll-snap-type:x proximity}
+  .model-tabs::-webkit-scrollbar{display:none}
+  .cat-chip{flex:0 0 auto;min-width:104px;padding:8px 12px 10px;scroll-snap-align:start}
+  .cat-pic{width:80px;height:40px}
+}
