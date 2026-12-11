@@ -118,7 +118,7 @@ def head(lang, path, title, desc, og_type, og_image, extra=""):
     <link rel="preload" href="/fonts/rubik-{FONT_SUBSET[lang]}.woff2" as="font" type="font/woff2" crossorigin>
     <script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("lv-motion")</script>
     <link rel="stylesheet" href="/css/style.css?v=20261211">
-    <link rel="stylesheet" href="/css/live.css?v=18">
+    <link rel="stylesheet" href="/css/live.css?v=19">
 {extra}</head>
 <body>
 """

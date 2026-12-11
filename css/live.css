@@ -488,3 +488,16 @@ h1,h2,h3,h4,.section-title,.hero-line,.cp-hero h1{font-family:var(--fd);letter-s
 }
 @keyframes lvMenuIn{from{opacity:0;transform:translateX(28px)}}
 @media(max-width:640px){.nav{max-width:none}}
+
+/* ---------- Карусель моделей листается только вбок ---------- */
+/* Раньше её можно было сдвинуть пальцем вверх-вниз на ~22 px (карточки за краем ждали анимацию и стояли ниже) */
+@media(max-width:768px){.models-grid{overflow-y:hidden}}
+
+/* ---------- Телефоны и планшеты (касание вместо мышки): карточки моделей не двигаются от пальца ---------- */
+/* На сенсорном экране :hover и :active срабатывают от касания при прокрутке — карточка «прыгала» вверх */
+@media(hover:none){
+  .model-card:hover,.model-card:active{transform:none;box-shadow:none}
+  .model-card:hover .model-img img,.lv-motion .model-card.lv-item.is-in:hover .model-img img{transform:none}
+  /* появление при прокрутке — только плавно проявляются, без сдвига снизу */
+  .lv-motion .model-card.lv-item{transform:none}
+}
