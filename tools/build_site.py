@@ -118,7 +118,7 @@ def head(lang, path, title, desc, og_type, og_image, extra=""):
     <link rel="preload" href="/fonts/rubik-{FONT_SUBSET[lang]}.woff2" as="font" type="font/woff2" crossorigin>
     <script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("lv-motion")</script>
     <link rel="stylesheet" href="/css/style.css?v=20261211">
-    <link rel="stylesheet" href="/css/live.css?v=16">
+    <link rel="stylesheet" href="/css/live.css?v=17">
 {extra}</head>
 <body>
 """
@@ -171,7 +171,7 @@ def consent_block(lang):
 
 
 def scripts():
-    return '<script src="/js/main.js"></script><script src="/js/live.js?v=8"></script>\n</body>\n</html>\n'
+    return '<script src="/js/main.js"></script><script src="/js/live.js?v=9"></script>\n</body>\n</html>\n'
 
 
 # --------------------------------------------------------------------------
@@ -354,6 +354,33 @@ def spec_short(m, lang):
     return " · ".join(x for x in parts if x)
 
 
+# Группы в списке «Выберите модель» — в том же порядке, что и вкладки каталога
+OPTION_GROUPS = [
+    ("crossovers", {"ru": "Кроссоверы", "uz": "Krossoverlar"}),
+    ("sedans", {"ru": "Седаны", "uz": "Sedanlar"}),
+    ("pickups", {"ru": "Пикапы", "uz": "Pikaplar"}),
+    ("minivans", {"ru": "Минивэны", "uz": "Minivenlar"}),
+    ("commercial", {"ru": "Коммерческие", "uz": "Tijorat"}),
+]
+
+
+def options_html(lang, models):
+    """Модели для формы заявки: по группам, с ценой. В заявку уходит только название (value)."""
+    known = {cat for cat, _ in OPTION_GROUPS}
+    missing = [m["name"] for m in models if m["category"] not in known]
+    if missing:
+        raise SystemExit("нет группы для моделей в OPTION_GROUPS: " + ", ".join(missing))
+    out = []
+    for cat, label in OPTION_GROUPS:
+        items = [m for m in models if m["category"] == cat]
+        if not items:
+            continue
+        opts = "".join(
+            f'<option value="{e(m["name"])}">{e(m["name"])} — {e(price_text(m, lang))}</option>' for m in items)
+        out.append(f'<optgroup label="{label[lang]}">{opts}</optgroup>')
+    return "\n".join(out)
+
+
 def cards_html(lang, models):
     t = UI[lang]
     p = prefix(lang)
@@ -382,7 +409,7 @@ def translate_index(text, models_uz):
     text = text.replace(lang_switch("ru", "/"), lang_switch("uz", "/"))
     text = text.replace("&lang=ru_RU", "&lang=uz_UZ").replace('aria-label="Типы автомобилей"', 'aria-label="Avtomobil turlari"')  # язык Яндекс-карты
     text = replace_block(text, "cards", cards_html("uz", models_uz))
-    text = replace_block(text, "options", "".join(f"<option>{e(m['name'])}</option>" for m in models_uz))
+    text = replace_block(text, "options", options_html("uz", models_uz))
     left = [s for s in re.findall(r">([^<]*[А-Яа-яЁё][^<]*)<", re.sub(r"<script.*?</script>", "", text, flags=re.S))]
     if left:
         raise SystemExit("в uz/index.html остался русский текст: " + " | ".join(s.strip() for s in left[:5]))
@@ -393,7 +420,7 @@ def build_index(models, models_uz):
     path = ROOT / "index.html"
     text = path.read_text(encoding="utf-8")
     text = replace_block(text, "cards", cards_html("ru", models))
-    text = replace_block(text, "options", "".join(f"<option>{e(m['name'])}</option>" for m in models))
+    text = replace_block(text, "options", options_html("ru", models))
     text = convert_html(text)
     path.write_text(text, encoding="utf-8")
     out = ROOT / "uz" / "index.html"

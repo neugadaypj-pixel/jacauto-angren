@@ -74,7 +74,7 @@
     const media = card.querySelector('.hero-car-media');
     const label = card.querySelector('.hero-car-label');
     const SHOW = ['js8', 'x200b', 'js6', 't9', 't8', 'rf8', 'm4'];
-    const TIME = 5000;
+    const TIME = 3000; // как часто меняется машина (мс)
     const prefix = location.pathname.startsWith('/uz') ? '/uz' : '';
     const models = SHOW.map(slug => {
       const link = document.querySelector(`.model-card a[href="${prefix}/models/${slug}/"]`);

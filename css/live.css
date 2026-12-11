@@ -330,8 +330,14 @@ h1,h2,h3,h4,.section-title,.hero-line,.cp-hero h1{font-family:var(--fd);letter-s
 .models-carousel .carousel-arrow{width:44px;height:44px;min-width:44px}
 .model-link{min-height:44px}
 .carousel-dots{gap:0}
-.carousel-dot,.carousel-dot.active{width:24px;height:44px;padding:18px 8px;border-radius:9px;background-clip:content-box}
+/* точка рисуется отдельно (::before), а вокруг неё — большая невидимая область для пальца */
+.carousel-dot,.carousel-dot.active{position:relative;width:24px;height:44px;padding:0;border-radius:0;background:none}
+.carousel-dot::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:4px;background:#C4C8CE;
+  transform:translate(-50%,-50%);transition:width .3s var(--ease),background-color .3s}
 .carousel-dot.active{width:40px}
+.carousel-dot.active::before{width:24px;background:var(--accent)}
+.carousel-dot:focus-visible{outline:none}
+.carousel-dot:focus-visible::before{box-shadow:0 0 0 3px rgba(224,49,26,.35)}
 .contact-socials .social-btn{width:44px;height:44px}
 .contact-item a,.footer-col li a,.footer-bottom a,.cp-crumbs a{display:inline-flex;align-items:center;min-height:44px}
 .footer-col li a{min-width:44px}
@@ -401,4 +407,27 @@ h1,h2,h3,h4,.section-title,.hero-line,.cp-hero h1{font-family:var(--fd);letter-s
 
 /* Подвал главной: меню есть в шапке, контакты — прямо над подвалом */
 .footer-col:has(a[href="#home"]),.contact~.footer .footer-col:has(.footer-contacts){display:none}
+}
+
+/* ---------- Список «Выберите модель» в заявке ---------- */
+.form-group select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:48px;color:var(--primary);
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%236A717B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 18px center/16px}
+.form-group select:has(option[value=""]:checked){color:#7A808A}
+.form-group select option,.form-group select optgroup{color:var(--primary)}
+/* Новые Chrome/Edge: раскрывающийся список в стиле сайта (остальные браузеры показывают свой обычный список) */
+@supports (appearance:base-select){
+  .form-group select,.form-group select::picker(select){appearance:base-select}
+  .form-group select{display:flex;align-items:center}
+  .form-group select::picker-icon{display:none}
+  .form-group select::picker(select){margin-top:6px;padding:6px;border:1px solid var(--gray-200);border-radius:16px;background:#fff;
+    box-shadow:0 24px 50px -16px rgba(10,10,10,.28);max-height:min(60vh,440px);overflow-y:auto;overflow-x:hidden;box-sizing:border-box;
+    position-area:block-end span-inline-end;width:anchor-size(width);position-try-fallbacks:flip-block}
+  .form-group select optgroup{padding:4px 0;font-size:12px;font-weight:700;color:#7A808A;letter-spacing:.04em;text-transform:uppercase}
+  .form-group select optgroup option{text-transform:none;letter-spacing:0}
+  .form-group select option{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border-radius:10px;
+    font-size:15px;font-weight:500;color:var(--primary);cursor:pointer;white-space:normal;min-width:0}
+  .form-group select option:hover,.form-group select option:focus-visible{background:var(--gray-100);outline:none}
+  .form-group select option:checked{background:rgba(224,49,26,.08);color:var(--accent);font-weight:600}
+  .form-group select option::checkmark{order:1;margin-left:auto;color:var(--accent)}
+  .form-group select option[value=""]{color:#7A808A}
 }
