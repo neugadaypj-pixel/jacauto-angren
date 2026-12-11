@@ -48,6 +48,8 @@ def price_number(price: str) -> int:
 
 
 BADGE = {"ru": "Новинка", "uz": "Yangi"}
+# Шрифты лежат в /fonts; заранее грузим тот набор букв, которым написана страница.
+FONT_SUBSET = {"ru": "cyrillic", "uz": "latin"}
 PRICE_ON_REQUEST = {"ru": "Цена по запросу", "uz": "Narxi soʻrov boʻyicha"}
 
 
@@ -112,12 +114,11 @@ def head(lang, path, title, desc, og_type, og_image, extra=""):
     <meta name="twitter:image" content="{og_image}">
     <script src="/js/https.js"></script>
     <link rel="icon" href="/jac-motors-logo.png" sizes="32x32"><link rel="apple-touch-icon" href="/jac-motors-logo.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="/fonts/nunito-{FONT_SUBSET[lang]}.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/rubik-{FONT_SUBSET[lang]}.woff2" as="font" type="font/woff2" crossorigin>
     <script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("lv-motion")</script>
-    <link rel="stylesheet" href="/css/style.css?v=20261210b">
-    <link rel="stylesheet" href="/css/live.css?v=14">
+    <link rel="stylesheet" href="/css/style.css?v=20261211">
+    <link rel="stylesheet" href="/css/live.css?v=15">
 {extra}</head>
 <body>
 """

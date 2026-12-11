@@ -320,3 +320,26 @@ h1,h2,h3,h4,.section-title,.hero-line,.cp-hero h1{font-family:var(--fd);letter-s
 .svc-panel{gap:12px}
 .svc-panel img{flex:1 1 0;min-height:0;width:100%;object-fit:contain}
 .svc-text{flex-shrink:0}
+
+/* Телефон: всё, на что нажимают пальцем, — не меньше 44 px; поля форм 16 px (иначе iPhone увеличивает страницу) */
+@media(max-width:900px){
+.logo{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.header .hamburger,.header .lang-switch{width:44px;height:44px;min-width:44px}
+.header .header-phone{height:44px}
+.tab-btn{min-height:44px}
+.models-carousel .carousel-arrow{width:44px;height:44px;min-width:44px}
+.model-link{min-height:44px}
+.carousel-dots{gap:0}
+.carousel-dot,.carousel-dot.active{width:24px;height:44px;padding:18px 8px;border-radius:9px;background-clip:content-box}
+.carousel-dot.active{width:40px}
+.contact-socials .social-btn{width:44px;height:44px}
+.contact-item a,.footer-col li a,.footer-bottom a,.cp-crumbs a{display:inline-flex;align-items:center;min-height:44px}
+.footer-col li a{min-width:44px}
+.cp-crumbs{margin-bottom:4px}
+.footer-col ul{gap:0}
+.footer-col ul:not(.footer-contacts){display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+.form-group input,.form-group select,.form-group textarea{min-height:48px;font-size:16px}
+.form-consent{min-height:44px}
+.form-consent input{width:22px;height:22px;flex-shrink:0}
+.btn,.btn-block{min-height:48px}
+}

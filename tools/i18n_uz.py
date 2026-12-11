@@ -157,6 +157,9 @@ RAW = [
      '<span class="hero-sub"><em>209 000 000 soʻm</em>dan boshlab</span>'),
     (UI["ru"]["consent_html"].format(url="/privacy.html"), UI["uz"]["consent_html"].format(url="/privacy.html")),
     ("JAC MOTORS ANGREN. Все права защищены. ·", "JAC MOTORS ANGREN. Barcha huquqlar himoyalangan. ·"),
+    # узбекская страница написана латиницей — заранее грузим латинские шрифты
+    ('href="/fonts/nunito-cyrillic.woff2"', 'href="/fonts/nunito-latin.woff2"'),
+    ('href="/fonts/rubik-cyrillic.woff2"', 'href="/fonts/rubik-latin.woff2"'),
 ]
 
 
