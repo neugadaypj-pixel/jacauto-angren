@@ -343,3 +343,62 @@ h1,h2,h3,h4,.section-title,.hero-line,.cp-hero h1{font-family:var(--fd);letter-s
 .form-consent input{width:22px;height:22px;flex-shrink:0}
 .btn,.btn-block{min-height:48px}
 }
+
+/* ---------- Телефон: короткий первый экран и более короткая страница (11 дек 2026) ---------- */
+@media(max-width:640px){
+/* Первый экран: сначала текст и цена, под ними — компактная карточка машины */
+.hero{padding:84px 0 28px;text-align:left}
+.hero-grid{gap:20px}
+.hero .hero-content{align-items:flex-start}
+.hero-badge{font-size:14px;margin-bottom:8px}
+.hero .hero-line{font-size:30px}
+.hero-sub{font-size:21px;margin-top:6px}
+.hero-title{margin-bottom:20px}
+.hero .hero-text{display:none}
+/* две кнопки в ряд; если не помещаются (узкий телефон, узбекский текст) — друг под другом */
+.hero .hero-btns{display:flex;flex-flow:row wrap;gap:10px;width:100%}
+.hero .hero-btns .btn{flex:1 1 auto;width:auto;max-width:none;padding:0 16px;font-size:15px;justify-content:center}
+.lv-status{justify-content:flex-start;margin-top:14px}
+.hero .hero-car{order:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px;max-width:none;width:100%;
+  padding:12px 14px 16px;border-radius:18px}
+.hero .hero-car-label{flex-direction:column;align-items:flex-start;gap:4px;border-top:0;margin:0;padding:0;font-size:14px;line-height:1.3}
+.hero .hero-car-label i{display:block;font-size:13px}
+.hero .hero-car-label em{font-size:15px}
+.hero .hero-car-progress{left:14px;right:14px;bottom:7px}
+
+/* Меньше пустого места между блоками */
+.models,.about,.services,.contact{padding:56px 0}
+/* соседние белые блоки: отступы не складываем */
+.about{padding-bottom:16px}
+.services{padding-top:40px;padding-bottom:16px}
+.contact{padding-top:40px}
+
+/* О нас: три карточки повторяют список с галочками — на телефоне оставляем только список */
+.about-visual{display:none}
+.about-features{margin:16px 0 20px;gap:10px}
+
+/* Услуги: картинка ниже, без пустого места */
+.svc{margin-top:24px}
+.svc-stage{min-height:340px}
+.svc-panel{padding:16px 18px 20px}
+.svc-text h3{font-size:20px}
+.svc-text p{margin-bottom:14px}
+
+/* Блок «Готовы выбрать JAC?» стоит прямо перед формой заявки и повторяет её — на телефоне скрыт */
+.cta-banner{display:none}
+
+/* Контакты: телефон и часы работы в одну строку, без лишнего текста */
+.contact-info>p{display:none}
+.contact-items{display:grid;grid-template-columns:auto 1fr;gap:14px 20px;margin-bottom:20px}
+.contact-item:nth-child(4) span:last-child{white-space:nowrap}
+.contact-item:nth-child(1){order:1}
+.contact-item:nth-child(4){order:2}
+.contact-item:nth-child(2){order:3;grid-column:1/-1}
+.contact-item:nth-child(3){order:4;grid-column:1/-1}
+.contact-item{gap:10px}
+.contact-map{margin-top:24px}
+.contact-map iframe{height:220px}
+
+/* Подвал главной: меню есть в шапке, контакты — прямо над подвалом */
+.footer-col:has(a[href="#home"]),.contact~.footer .footer-col:has(.footer-contacts){display:none}
+}
