@@ -118,7 +118,7 @@ def head(lang, path, title, desc, og_type, og_image, extra=""):
     <link rel="preload" href="/fonts/rubik-{FONT_SUBSET[lang]}.woff2" as="font" type="font/woff2" crossorigin>
     <script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("lv-motion")</script>
     <link rel="stylesheet" href="/css/style.css?v=20261211">
-    <link rel="stylesheet" href="/css/live.css?v=17">
+    <link rel="stylesheet" href="/css/live.css?v=18">
 {extra}</head>
 <body>
 """
@@ -145,7 +145,7 @@ def header(lang, path, active="models"):
         <li><a href="{p}/#services" class="nav-link"><i class="fas fa-tools"></i> {t['nav_services']}</a></li>
         <li><a href="{p}/#contact" class="nav-link"><i class="fas fa-envelope"></i> {t['nav_contact']}</a></li>
     </ul></div><div class="nav-footer"><a href="tel:{PHONE_HREF}" class="nav-phone-btn"><i class="fas fa-phone-alt"></i> {PHONE_TEXT}</a><div class="nav-socials"><a href="https://t.me/JacMotors_Angren" target="_blank" rel="noopener" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a><a href="https://www.instagram.com/jacmotors_angren/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a><a href="mailto:jacmotorsangren@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></div></div></nav>
-    <div class="header-right">{lang_switch(lang, path)}<a href="tel:{PHONE_HREF}" class="header-phone"><i class="fas fa-phone-alt"></i> +998 {PHONE_TEXT}</a><button type="button" class="hamburger" id="hamburger" aria-label="{t['menu']}"></button></div>
+    <div class="header-right">{lang_switch(lang, path)}<a href="tel:{PHONE_HREF}" class="header-phone"><i class="fas fa-phone-alt"></i> +998 {PHONE_TEXT}</a><button type="button" class="hamburger" id="hamburger" aria-label="{t['menu']}" aria-controls="nav" aria-expanded="false"></button></div>
 </div></header>
 """
 
@@ -171,7 +171,7 @@ def consent_block(lang):
 
 
 def scripts():
-    return '<script src="/js/main.js"></script><script src="/js/live.js?v=9"></script>\n</body>\n</html>\n'
+    return '<script src="/js/main.js?v=2"></script><script src="/js/live.js?v=9"></script>\n</body>\n</html>\n'
 
 
 # --------------------------------------------------------------------------

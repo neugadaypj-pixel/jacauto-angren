@@ -207,6 +207,7 @@ function initMobileMenu() {
 
     const closeMenu = () => {
         hamburger.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
         nav.classList.remove('active');
         overlay.classList.remove('active');
         document.documentElement.classList.remove('menu-open');
@@ -215,6 +216,7 @@ function initMobileMenu() {
 
     const openMenu = () => {
         hamburger.classList.add('active');
+        hamburger.setAttribute('aria-expanded', 'true');
         nav.classList.add('active');
         overlay.classList.add('active');
         document.documentElement.classList.add('menu-open');

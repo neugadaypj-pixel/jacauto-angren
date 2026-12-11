@@ -431,3 +431,60 @@ h1,h2,h3,h4,.section-title,.hero-line,.cp-hero h1{font-family:var(--fd);letter-s
   .form-group select option::checkmark{order:1;margin-left:auto;color:var(--accent)}
   .form-group select option[value=""]{color:#7A808A}
 }
+
+/* ---------- Мобильное меню (11 дек 2026): тёмная панель, крупные пункты, звонок и соцсети внизу ---------- */
+@media(max-width:1024px){
+  /* Кнопка: две линии (нижняя короче) → крестик */
+  .header .hamburger{border:0;border-radius:14px;background-color:rgba(255,255,255,.1);background-image:none}
+  .header.scrolled .hamburger{background-color:var(--gray-100);background-image:none}
+  .header .hamburger::before,.header .hamburger::after{width:20px;height:2px;border-radius:2px}
+  .header .hamburger::before{transform:translate(-50%,calc(-50% - 4px))}
+  .header .hamburger::after{width:12px;transform:translate(calc(-50% + 4px),calc(-50% + 4px))}
+  .header .hamburger.active,.header.scrolled .hamburger.active{background-color:rgba(255,255,255,.12)!important;border-color:transparent!important}
+  .header .hamburger.active:hover{background-color:rgba(255,255,255,.2)!important}
+  .header .hamburger.active::before,.header .hamburger.active::after{width:20px;background:#fff}
+  .header .hamburger.active::before{transform:translate(-50%,-50%) rotate(45deg)}
+  .header .hamburger.active::after{transform:translate(-50%,-50%) rotate(-45deg)}
+
+  /* Кнопка языка UZ/RU — в паре с кнопкой меню: тот же размер, скругление и фон */
+  .header .lang-switch{border:0;border-radius:14px;background:rgba(255,255,255,.1);color:#fff;font-size:13px;font-weight:700;letter-spacing:.04em;padding:0;backdrop-filter:blur(8px)}
+  .header .lang-switch:hover{background:rgba(255,255,255,.2);color:#fff}
+  .header.scrolled .lang-switch{background:var(--gray-100);color:var(--primary)}
+  .header.scrolled .lang-switch:hover{background:var(--gray-200);color:var(--primary)}
+
+  /* Пока меню открыто, шапка прозрачная и светлая — поверх тёмной панели */
+  html.menu-open .header{background:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
+  html.menu-open .header .logo img{display:block;filter:brightness(0) invert(1)}
+  html.menu-open .header .logo-dark+.logo-light{display:none}
+  html.menu-open .header .header-phone{visibility:hidden}
+  html.menu-open .header .logo,html.menu-open .header .lang-switch{position:relative;z-index:1001}
+  html.menu-open .header .lang-switch{color:#fff!important;background:rgba(255,255,255,.12)!important}
+
+  .nav-overlay{background:rgba(0,0,0,.6)}
+  .nav{width:100%;max-width:440px;background:#0E0F11;box-shadow:none;padding-top:80px}
+  .nav-body{flex:0 0 auto;padding:8px 20px 0}
+  .nav-list{gap:0}
+  .nav-link{display:flex;align-items:center;gap:16px;min-height:60px;padding:12px 4px;border-radius:0;
+    border-bottom:1px solid rgba(255,255,255,.08);background:none!important;
+    color:#fff!important;font-family:var(--fd);font-size:24px;font-weight:600;letter-spacing:-.01em}
+  .nav-link .ico{display:block;width:20px;height:20px;font-size:20px;color:rgba(255,255,255,.35)}
+  .nav-link.active,.nav-link.active .ico{color:var(--accent)!important}
+  .nav-link:active{opacity:.7}
+
+  .nav-footer{display:block;margin-top:auto;border-top:0;padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
+  .nav-footer .nav-phone-btn{min-height:56px;border-radius:16px;font-size:17px;font-weight:700}
+  .nav-footer .nav-socials{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+  .nav-footer .nav-socials a{width:auto;height:52px;border:0;border-radius:16px;background:rgba(255,255,255,.08);color:#fff;font-size:18px}
+  .nav-footer .nav-socials a:hover{background:rgba(255,255,255,.16)}
+
+  /* Пункты появляются по очереди */
+  .lv-motion .nav.active .nav-list li,.lv-motion .nav.active .nav-footer{animation:lvMenuIn .5s cubic-bezier(.22,1,.36,1) both}
+  .lv-motion .nav.active .nav-list li:nth-child(1){animation-delay:.08s}
+  .lv-motion .nav.active .nav-list li:nth-child(2){animation-delay:.13s}
+  .lv-motion .nav.active .nav-list li:nth-child(3){animation-delay:.18s}
+  .lv-motion .nav.active .nav-list li:nth-child(4){animation-delay:.23s}
+  .lv-motion .nav.active .nav-list li:nth-child(5){animation-delay:.28s}
+  .lv-motion .nav.active .nav-footer{animation-delay:.33s}
+}
+@keyframes lvMenuIn{from{opacity:0;transform:translateX(28px)}}
+@media(max-width:640px){.nav{max-width:none}}
